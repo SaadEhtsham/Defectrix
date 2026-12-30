@@ -1,0 +1,39 @@
+{
+  "valid": true,
+  "models": {
+    "logistic_regression": {
+      "rows_checked": 8,
+      "units": "log_odds",
+      "max_output_additivity_error": 8.881784197001252e-16,
+      "max_score_reconstruction_error": 1.3877787807814457e-17,
+      "all_verified": true
+    },
+    "random_forest": {
+      "rows_checked": 8,
+      "units": "probability",
+      "max_output_additivity_error": 1.870104848755716e-09,
+      "max_score_reconstruction_error": 1.870104848755716e-09,
+      "all_verified": true
+    },
+    "xgboost": {
+      "rows_checked": 8,
+      "units": "log_odds",
+      "max_output_additivity_error": 1.282478478970006e-07,
+      "max_score_reconstruction_error": 2.0743125800359863e-08,
+      "all_verified": true
+    }
+  },
+  "background_rows": 64,
+  "background_partition": "train",
+  "background_values_match_source": true,
+  "network_used": false,
+  "fit_performed": false,
+  "purpose": "explanation reconstruction only; not model performance",
+  "code_sha256": {
+    "backend/services/versioned_prediction_service.py": "8ab9ba99578915a4d837292659e940643224fd16d11db9a41865014431869643",
+    "backend/services/versioned_explanation_service.py": "e144e222b28567d8ecdae089c692dadb06154a2eb8319ffb9d772aae20ff6514",
+    "shared/risk_ranking.py": "014b75fbaf19008781bc841aacf8396e4e2f7f2fa65725363ba8e49d562f5e8b",
+    "ml_workspace/scripts/prepare_shap_background.py": "d65686dd343dc9ae4f9ba9b30a362328b576ccfa18b8b802ad28c533b78a02fe",
+    "ml_workspace/scripts/validate_shap.py": "9b920ac24e8d9c6e5d48527bceb5fd904c9ef22580573cba1601da406dde749c"
+  }
+}

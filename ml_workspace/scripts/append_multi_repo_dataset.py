@@ -1,13 +1,14 @@
 import os
 import shutil
+import json
 import pandas as pd
 
 from build_multi_repo_dataset import build_dataset_for_repo, read_repo_list
 
 
-DATASET_PATH = "data/github_defect_dataset.csv"
+DATASET_PATH = "data/github_defect_dataset_v2.csv"
 APPEND_REPO_PATH = "data/repositories_append.txt"
-BACKUP_PATH = "data/github_defect_dataset_before_append.csv"
+BACKUP_PATH = "data/github_defect_dataset_v2_before_append.csv"
 DUPLICATE_KEYS = ["repo_url", "commit_sha", "file_path", "defect"]
 
 
@@ -17,7 +18,10 @@ def load_existing_dataset():
             f"Existing dataset not found: {DATASET_PATH}. Run build_multi_repo_dataset.py first."
         )
 
-    return pd.read_csv(DATASET_PATH)
+    df = pd.read_csv(DATASET_PATH)
+    if 'feature_schema_version' not in df or not df['feature_schema_version'].eq('source-v2').all():
+        raise ValueError('Refusing to mix legacy and corrected feature schemas; Phase 3 must rebuild a versioned dataset.')
+    return df
 
 
 def append_new_repositories(max_commits: int, max_rows_per_repo: int):
@@ -69,10 +73,11 @@ def append_new_repositories(max_commits: int, max_rows_per_repo: int):
 
 
 if __name__ == "__main__":
-    max_commits_input = input("Enter max commits per new repo, example 300: ").strip()
-    max_rows_input = input("Enter max rows per new repo, example 500: ").strip()
-
-    max_commits = int(max_commits_input) if max_commits_input else 300
-    max_rows_per_repo = int(max_rows_input) if max_rows_input else 500
-
-    append_new_repositories(max_commits, max_rows_per_repo)
+    import argparse
+    from append_snapshot_dataset import append_bundles
+    parser = argparse.ArgumentParser(description="Append validated Phase 3 bundles into a NEW output directory")
+    parser.add_argument('--base-dir', required=True)
+    parser.add_argument('--additional-dir', required=True)
+    parser.add_argument('--output-dir', required=True)
+    args = parser.parse_args()
+    print(json.dumps(append_bundles(args.base_dir, args.additional_dir, args.output_dir), indent=2))

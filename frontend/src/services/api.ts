@@ -7,6 +7,10 @@ import type {
   BranchListResponse,
   TagListResponse,
   ModelTransparencyResponse,
+  Phase4EvaluationResponse,
+  QualityReviewReport,
+  QualityReviewMode,
+  QualityReviewStatus,
   PredictionHistoryListResponse,
   PredictionHistoryDetail,
   FeedbackRequest,
@@ -15,8 +19,22 @@ import type {
 } from "../types/prediction";
 
 
-//The deployed frontend reads the backend URL from Vite environment variables
+// Vite uses the optional backend URL; the local default works without an .env file.
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
+export const fetchPhase4Evaluation = async (): Promise<Phase4EvaluationResponse> => {
+  const response = await axios.get<Phase4EvaluationResponse>(`${API_BASE_URL}/model-evaluation/phase4`);
+  return response.data;
+};
+
+export const fetchQualityReviewStatus = async (): Promise<QualityReviewStatus> =>
+  (await axios.get<QualityReviewStatus>(`${API_BASE_URL}/quality-review/status`)).data;
+
+export const createQualityReview = async (historyId: string, mode: QualityReviewMode): Promise<QualityReviewReport> =>
+  (await axios.post<QualityReviewReport>(`${API_BASE_URL}/quality-reviews`, { history_id: historyId, mode })).data;
+
+export const fetchLatestQualityReview = async (historyId: string): Promise<{ review: QualityReviewReport | null }> =>
+  (await axios.get<{ review: QualityReviewReport | null }>(`${API_BASE_URL}/quality-reviews/latest/${encodeURIComponent(historyId)}`)).data;
 
 
 export const getApiErrorMessage = (
@@ -25,7 +43,7 @@ export const getApiErrorMessage = (
 ) => {
   if (axios.isAxiosError(error)) {
     if (!error.response) {
-      return "Network error. This may happen because the backend runs on Render's free plan and can sleep after about 15 minutes of inactivity. Please wait approximately 1 minute for the server to wake up, then try again.";
+      return "Network error. Start the local backend at http://127.0.0.1:8000 and check the frontend backend URL, then try again.";
     }
     if (error.response?.status === 404) {
       return "The requested backend resource was not found. If this happened during prediction, the backend may have restarted while the job was running.";

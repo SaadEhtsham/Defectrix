@@ -2,6 +2,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from threading import RLock
+from shared.risk_ranking import prediction_response as build_prediction_response
 
 
 class PredictionCancelledError(Exception):
@@ -183,12 +184,16 @@ class PredictionJobService:
                 "prediction_threshold": self._effective_threshold(prediction_threshold),
                 "clone_mode": "pat_temporary" if use_personal_access_token else "local_cache",
                 "total_files_scanned": len(result),
+                "scan_coverage": getattr(result, "scan_coverage", {}),
                 "results": result
             }
             history_id = None
+            prediction_response = build_prediction_response(result, repo_url, commit_sha,
+                self._effective_threshold(prediction_threshold), prediction_response["clone_mode"])
 
             if self.history_service:
                 history_id = self.history_service.save_prediction(prediction_response)
+                prediction_response["history_id"] = history_id
 
             self._update_job(
                 job_id,

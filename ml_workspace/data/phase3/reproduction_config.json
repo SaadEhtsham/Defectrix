@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "description": "Small public Git repositories for local snapshot/outcome collection. Original repositories.txt is retained. No repository source is executed.",
+  "as_of": "2026-12-29T00:00:00+00:00",
+  "snapshot_dates": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-04-01T00:00:00+00:00",
+    "2024-07-01T00:00:00+00:00",
+    "2024-10-01T00:00:00+00:00"
+  ],
+  "horizon_days": 90,
+  "max_files_per_snapshot": 100,
+  "sample_seed": 42,
+  "repositories": [
+    {
+      "repo_url": "https://github.com/psf/requests",
+      "cache_name": "psf_requests",
+      "language": "Python",
+      "ref": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea"
+    },
+    {
+      "repo_url": "https://github.com/pallets/itsdangerous",
+      "cache_name": "pallets_itsdangerous",
+      "language": "Python",
+      "ref": "672971d66a2ef9f85151e53283113f33d642dabd"
+    },
+    {
+      "repo_url": "https://github.com/stleary/JSON-java",
+      "cache_name": "stleary_JSON-java",
+      "language": "Java",
+      "ref": "d0b91934e9d86c64c08c287526676970aa9eed7b"
+    },
+    {
+      "repo_url": "https://github.com/google/gson",
+      "cache_name": "google_gson",
+      "language": "Java",
+      "ref": "e44a74aa314719656369f5f6773fe0d358f8a8cd"
+    },
+    {
+      "repo_url": "https://github.com/fmtlib/fmt",
+      "cache_name": "fmtlib_fmt",
+      "language": "C++",
+      "ref": "9c5558403cd34cd812b3add6416bd9faec6f6fb6"
+    },
+    {
+      "repo_url": "https://github.com/gabime/spdlog",
+      "cache_name": "gabime_spdlog",
+      "language": "C++",
+      "ref": "c8143c8df9ba3c3034be0e8f7b0a48409d1914d1"
+    }
+  ]
+}

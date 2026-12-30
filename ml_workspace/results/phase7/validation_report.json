@@ -1,0 +1,111 @@
+{
+  "verified_on": "2026-12-30",
+  "implementation_phases_complete": 7,
+  "backend_tests": {
+    "total": 111,
+    "passed": 110,
+    "skipped": 1,
+    "skip_reason": "Windows symlink permission"
+  },
+  "frontend_tests": {
+    "total": 30,
+    "passed": 30
+  },
+  "frontend_lint": "passed (zero errors)",
+  "frontend_build": "passed",
+  "saved_models_checked": 3,
+  "predictions_replayed": 1218,
+  "shap_reconstructions_checked": 24,
+  "live_llm_requests_made": 0,
+  "live_groq_verified": false,
+  "browser_visual_verified": false,
+  "remote_github_availability_verified": false,
+  "credentials_configured_by_agent": false,
+  "new_dependencies": [],
+  "verification_run": {
+    "created_at": "2026-12-30T10:56:01.549536+00:00",
+    "complete": true,
+    "live_groq_enabled": false,
+    "new_dependencies_installed": false,
+    "checks": [
+      {
+        "name": "inherited_artifacts_and_packages",
+        "exit_code": 0,
+        "elapsed_seconds": 1.072
+      },
+      {
+        "name": "dependency_consistency",
+        "exit_code": 0,
+        "elapsed_seconds": 2.669
+      },
+      {
+        "name": "backend_and_integration_tests",
+        "exit_code": 0,
+        "elapsed_seconds": 128.258
+      },
+      {
+        "name": "dataset_provenance",
+        "exit_code": 0,
+        "elapsed_seconds": 4.193
+      },
+      {
+        "name": "saved_models_and_evaluation_replay",
+        "exit_code": 0,
+        "elapsed_seconds": 12.499
+      },
+      {
+        "name": "numerical_shap",
+        "exit_code": 0,
+        "elapsed_seconds": 11.723
+      },
+      {
+        "name": "frontend_lint",
+        "exit_code": 0,
+        "elapsed_seconds": 18.454
+      },
+      {
+        "name": "frontend_tests",
+        "exit_code": 0,
+        "elapsed_seconds": 63.012
+      },
+      {
+        "name": "frontend_build",
+        "exit_code": 0,
+        "elapsed_seconds": 14.073
+      },
+      {
+        "name": "loopback_http_workflow",
+        "exit_code": 0,
+        "elapsed_seconds": 16.011
+      }
+    ]
+  },
+  "http_smoke": {
+    "valid": true,
+    "frontend_html_and_bundle": "passed",
+    "api_health": "passed",
+    "cors_preflight": "passed",
+    "async_prediction_shap_history_csv_review": "passed",
+    "live_llm_requests": 0,
+    "remote_repository_requests": 0,
+    "storage": "temporary SQLite",
+    "fixture": "temporary Git; not performance data",
+    "browser_rendering_checked": false
+  },
+  "local_documentation_links": "passed",
+  "source_sha256": {
+    "scripts/verify_local.py": "94965acb9530d1d821da66d2a85d446c3ab2e4a9cd2f5bf7078fc0b82f6db53d",
+    "scripts/smoke_local_http.py": "f995ee9c0a33b3b91a7165961cfe7b6c3bcc57be910826dd3fcce98ede84232f",
+    "backend/tests/test_semester_workflow.py": "7dcd621c96a7d2b34fc2adf5f6c5687e195938a59561acd51d4a5622ad4b93ff",
+    "frontend/src/utils/predictionReport.ts": "e0411cc342f9b8f5c109f46a314275c6df51fe28c130ef8a0e0b24154c76f6d7",
+    "frontend/src/utils/historySettings.ts": "0191e5e91a18d8fa92b9ed4a7556fc5812fcfba790f0bcbff0a2dad6f6d80587",
+    "frontend/src/pages/PredictionResultPage.tsx": "4aa91db8c29a64714c421994b03bc948716c9d1aa78d55c87ce515a7f0a4d0ae",
+    "frontend/src/pages/FeedbackPage.tsx": "354c17f9b20d5e7b4a1750109928e58b6cb8101fc1c615a6c2bb33640d960d3d",
+    "frontend/src/pages/PredictionHistoryPage.tsx": "3af5da1e5cf5484ae8161526c001d8a5c129a970ac195b56f65f94db094172a2",
+    "frontend/src/pages/RepositoryInputPage.tsx": "2e28a6e3abc018ab9833ea16921f74e3f80f2a5b534a7b2cd1c2a014d5784df9",
+    "frontend/src/services/api.ts": "f6b84b2e1e377663eac214506bf979af3ad402891f4e8d39732f802fd856f608",
+    "docs/SEMESTER_REPORT.md": "88504adbfc65c780035e8a59a4e74bc104a1560f150b6a593f35eafaa77dde54",
+    "docs/FINAL_DEMO_AND_API_SETUP.md": "3cd3f9236f4a6815eac89b4b3137d1f2357b1f5fb977dae6c88bb9814d5e62e7",
+    "docs/PHASE7_VALIDATION.md": "b45359d4e9b82ba7002fca9d81dd411aca03b7884b2dcfaf38d414beee5463cb"
+  }
+}

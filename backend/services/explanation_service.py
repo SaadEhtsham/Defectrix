@@ -1,6 +1,7 @@
 import shap
 import pandas as pd
 from services.feature_transform_service import transform_model_features
+from shared.model_inputs import model_input_frame
 
 
 class ExplanationService:
@@ -57,8 +58,9 @@ class ExplanationService:
         if prediction_df.empty:
             return prediction_df
 
+        raw_features = model_input_frame(prediction_df, self.feature_names)
         X = transform_model_features(
-            prediction_df[self.feature_names],
+            raw_features,
             self.feature_transform_stats
         )
 
@@ -107,7 +109,7 @@ class ExplanationService:
 
             for _, row in top_features.iterrows():
                 feature = row["feature"]
-                value = prediction_df.iloc[i][feature]
+                value = raw_features.iloc[i][feature]
                 direction = row["shap_value"]
 
                 meaning = self._get_feature_meaning(feature)

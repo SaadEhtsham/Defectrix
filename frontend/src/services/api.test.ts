@@ -2,15 +2,15 @@
 import { getApiErrorMessage } from "./api";
 
 describe("getApiErrorMessage", () => {
-  it("explains network errors with Render free plan guidance", () => {
+  it("explains how to restore the local backend connection", () => {
     const message = getApiErrorMessage(
       { isAxiosError: true },
       "Fallback message"
     );
 
     expect(message).toContain("Network error");
-    expect(message).toContain("Render's free plan");
-    expect(message).toContain("approximately 1 minute");
+    expect(message).toContain("local backend");
+    expect(message).toContain("http://127.0.0.1:8000");
   });
 
   it("explains missing backend resources after restart", () => {

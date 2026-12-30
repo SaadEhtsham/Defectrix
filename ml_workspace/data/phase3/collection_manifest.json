@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "config": {
+    "schema_version": 1,
+    "description": "Small public Git repositories for local snapshot/outcome collection. Original repositories.txt is retained. No repository source is executed.",
+    "as_of": "2026-12-29T00:00:00+00:00",
+    "snapshot_dates": [
+      "2024-01-01T00:00:00+00:00",
+      "2024-04-01T00:00:00+00:00",
+      "2024-07-01T00:00:00+00:00",
+      "2024-10-01T00:00:00+00:00"
+    ],
+    "horizon_days": 90,
+    "max_files_per_snapshot": 100,
+    "sample_seed": 42,
+    "repositories": [
+      {
+        "repo_url": "https://github.com/psf/requests",
+        "cache_name": "psf_requests",
+        "language": "Python"
+      },
+      {
+        "repo_url": "https://github.com/pallets/itsdangerous",
+        "cache_name": "pallets_itsdangerous",
+        "language": "Python"
+      },
+      {
+        "repo_url": "https://github.com/stleary/JSON-java",
+        "cache_name": "stleary_JSON-java",
+        "language": "Java"
+      },
+      {
+        "repo_url": "https://github.com/google/gson",
+        "cache_name": "google_gson",
+        "language": "Java"
+      },
+      {
+        "repo_url": "https://github.com/fmtlib/fmt",
+        "cache_name": "fmtlib_fmt",
+        "language": "C++"
+      },
+      {
+        "repo_url": "https://github.com/gabime/spdlog",
+        "cache_name": "gabime_spdlog",
+        "language": "C++"
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "repo_url": "https://github.com/psf/requests",
+      "collection_head_sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+      "observation_tip_sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+      "observed_through": "2026-12-28T18:52:25+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 2675,
+      "snapshots": [
+        {
+          "source_commit_used": "72eccc8dd8b7c272e520f22b0256386c80864e94",
+          "snapshot_at": "2023-12-23T18:33:48+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 35,
+          "sampled_files": 35,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "8dd3b26bf59808de24fd654699f592abf6de581e",
+          "snapshot_at": "2024-03-18T21:38:16+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 36,
+          "sampled_files": 36,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "0e322af87745eff34caffe4df68456ebc20d9068",
+          "snapshot_at": "2024-05-29T15:36:10+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 36,
+          "sampled_files": 36,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "7335bbf480adc8e6aa88feb2022797a549a00aa3",
+          "snapshot_at": "2024-09-30T17:32:21+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 36,
+          "sampled_files": 36,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/pallets/itsdangerous",
+      "collection_head_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "observation_tip_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "observed_through": "2025-06-14T20:35:42+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 369,
+      "snapshots": [
+        {
+          "source_commit_used": "7c6286ed2125c87662eeb102b32fb3d68611a5d6",
+          "snapshot_at": "2023-09-06T16:00:46+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 15,
+          "sampled_files": 15,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "43e3ac27aa5495b087f61bfc9a54db2ac3b7f974",
+          "snapshot_at": "2024-06-03T22:25:39+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 15,
+          "sampled_files": 15,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "7f245362a2607893747bf45303e7c241ed1589d5",
+          "snapshot_at": "2024-09-01T16:04:13+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 15,
+          "sampled_files": 15,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/stleary/JSON-java",
+      "collection_head_sha": "d0b91934e9d86c64c08c287526676970aa9eed7b",
+      "observation_tip_sha": "d0b91934e9d86c64c08c287526676970aa9eed7b",
+      "observed_through": "2026-12-28T13:57:47+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 427,
+      "snapshots": [
+        {
+          "source_commit_used": "d7819a4fa208cef3189ff48cc8019f1cc945c2e8",
+          "snapshot_at": "2023-12-27T11:28:17+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 71,
+          "sampled_files": 71,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "87406e4db192a54b968eacf185174337fcec333d",
+          "snapshot_at": "2024-03-30T14:42:27+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 70,
+          "sampled_files": 70,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "14f71274f79ac50afb316845539f4195facc33ee",
+          "snapshot_at": "2024-05-21T01:18:49+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 70,
+          "sampled_files": 70,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/google/gson",
+      "collection_head_sha": "e44a74aa314719656369f5f6773fe0d358f8a8cd",
+      "observation_tip_sha": "e44a74aa314719656369f5f6773fe0d358f8a8cd",
+      "observed_through": "2026-12-15T14:48:42+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 2098,
+      "snapshots": [
+        {
+          "source_commit_used": "d7d8cbd44df382e33ea65df8f98ef338bc58304c",
+          "snapshot_at": "2023-12-25T16:41:27+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 249,
+          "sampled_files": 100,
+          "omitted_by_sampling": 149
+        },
+        {
+          "source_commit_used": "20eea1e0f3b22c4a9fedad6852aa8301939b8c75",
+          "snapshot_at": "2024-03-27T21:10:33+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 249,
+          "sampled_files": 100,
+          "omitted_by_sampling": 149
+        },
+        {
+          "source_commit_used": "e8cdabf296cd4c2c1550ed76cf27a1a8e0c4ec59",
+          "snapshot_at": "2024-06-27T17:26:30+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 256,
+          "sampled_files": 100,
+          "omitted_by_sampling": 156
+        },
+        {
+          "source_commit_used": "0eb681b1a3ed8e2241f926446abc9b62c5986bbf",
+          "snapshot_at": "2024-09-24T00:35:04+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 258,
+          "sampled_files": 100,
+          "omitted_by_sampling": 158
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/fmtlib/fmt",
+      "collection_head_sha": "9c5558403cd34cd812b3add6416bd9faec6f6fb6",
+      "observation_tip_sha": "9c5558403cd34cd812b3add6416bd9faec6f6fb6",
+      "observed_through": "2026-12-28T22:40:46+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 7430,
+      "snapshots": [
+        {
+          "source_commit_used": "138a64bfb1fee43f3d758e8e88c10c6b80d35235",
+          "snapshot_at": "2023-12-31T23:06:17+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 75,
+          "sampled_files": 75,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "f5ec5ada2bcb2c64306f3d8c25dd919dbbe4692e",
+          "snapshot_at": "2024-03-30T22:54:39+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 76,
+          "sampled_files": 76,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "686339f7c12967975af0381eec7ca1a90af6bfcc",
+          "snapshot_at": "2024-06-30T17:29:50+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 72,
+          "sampled_files": 72,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "c95722ad629092b7c5e8bcc4ce4019c413f53711",
+          "snapshot_at": "2024-09-30T01:17:44+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 73,
+          "sampled_files": 73,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/gabime/spdlog",
+      "collection_head_sha": "c8143c8df9ba3c3034be0e8f7b0a48409d1914d1",
+      "observation_tip_sha": "c8143c8df9ba3c3034be0e8f7b0a48409d1914d1",
+      "observed_through": "2026-12-12T18:14:21+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 3003,
+      "snapshots": [
+        {
+          "source_commit_used": "c1569a3d293a6b511ecb9c18b2298826c9578d9f",
+          "snapshot_at": "2023-12-22T16:15:50+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 145,
+          "sampled_files": 100,
+          "omitted_by_sampling": 45
+        },
+        {
+          "source_commit_used": "8fed530bdffbe69304a330be2096c65793b722c2",
+          "snapshot_at": "2024-03-29T19:11:09+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 146,
+          "sampled_files": 100,
+          "omitted_by_sampling": 46
+        },
+        {
+          "source_commit_used": "c3aed4b68373955e1cc94307683d44dca1515d2b",
+          "snapshot_at": "2024-05-21T21:20:17+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 146,
+          "sampled_files": 100,
+          "omitted_by_sampling": 46
+        },
+        {
+          "source_commit_used": "e593f6695c6065e6b345fe2862f04a519ed484e0",
+          "snapshot_at": "2024-09-23T12:39:32+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 146,
+          "sampled_files": 100,
+          "omitted_by_sampling": 46
+        }
+      ]
+    }
+  ],
+  "collection_code_sha256": {
+    "ml_workspace/scripts/snapshot_dataset.py": "363b47bfdb91ca124aaae0b1d619d04e891ad43bf9404825203e333a9ca0e2a5",
+    "ml_workspace/scripts/labeling.py": "9f3f3d98abc9be0b0eca7e41266dffbed3508e7e85defa44566790bca4cb7bdc",
+    "shared/feature_extraction.py": "b5ee3e72ac9b90c1fffc6793434c7efcd47cfc1b691e8c27d69c7b2ef33786c6",
+    "shared/process_metrics.py": "166b66f63244ecddad301222b6687418512a848fbc350509e142315a2ed14be2",
+    "shared/source_paths.py": "61c8f93b8527f3777db375de40e5ac7ca74f4afac2794ed4e656931c4c22d282"
+  },
+  "implementation_sources": {
+    "ml_workspace/scripts/snapshot_dataset.py": "\"\"\"Local, bounded snapshot collection. Source/features and future outcomes stay separate.\"\"\"\nfrom collections import Counter, OrderedDict\nfrom datetime import timedelta\nimport hashlib\nfrom importlib import metadata\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nPROJECT_DIR = Path(__file__).resolve().parents[2]\nif str(PROJECT_DIR) not in sys.path:\n    sys.path.insert(0, str(PROJECT_DIR))\n\nimport pandas as pd\nfrom git import Repo\nfrom labeling import LABEL_SCHEMA, as_utc, is_fix_candidate, label_window, references, review_key, stable_id, validate_reviews\nfrom shared.feature_extraction import MAX_SOURCE_BYTES, STATIC_FEATURES, extract_source_bytes\nfrom shared.process_metrics import HistoryExtractor, PROCESS_FEATURES\nfrom shared.source_paths import is_supported_source_path, repo_path, should_exclude_path, test_file_reason\n\nFEATURE_COLUMNS = [*STATIC_FEATURES, *PROCESS_FEATURES, \"recent_change_frequency\"]\nJSON_COLUMNS = [\"history_coverage\", \"future_event_ids\", \"qualifying_fix_ids\", \"unreviewed_candidate_ids\", \"ineligible_reasons\", \"feature_missing_columns\"]\n\n\ndef read_json(path):\n    return json.loads(Path(path).read_text(encoding=\"utf-8-sig\"))\n\n\ndef write_json(path, data):\n    Path(path).parent.mkdir(parents=True, exist_ok=True)\n    Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=True, allow_nan=False) + \"\\n\", encoding=\"utf-8\")\n\n\ndef read_jsonl(path):\n    return [json.loads(line) for line in Path(path).read_text(encoding=\"utf-8\").splitlines() if line.strip()]\n\n\ndef write_jsonl(path, rows):\n    with Path(path).open(\"w\", encoding=\"utf-8\", newline=\"\\n\") as handle:\n        for row in rows:\n            handle.write(json.dumps(row, sort_keys=True, ensure_ascii=True, allow_nan=False) + \"\\n\")\n\n\ndef file_hash(path):\n    return hashlib.sha256(Path(path).read_bytes()).hexdigest()\n\n\ndef code_fingerprints():\n    paths = [\"ml_workspace/scripts/snapshot_dataset.py\", \"ml_workspace/scripts/labeling.py\", \"shared/feature_extraction.py\", \"shared/process_metrics.py\", \"shared/source_paths.py\"]\n    return {p: file_hash(PROJECT_DIR / p) for p in paths}\n\n\ndef canonical_repo_url(value):\n    from urllib.parse import urlparse\n    parsed = urlparse(value)\n    parts = parsed.path.strip(\"/\").removesuffix(\".git\").split(\"/\")\n    if parsed.scheme != \"https\" or parsed.netloc.lower() != \"github.com\" or len(parts) != 2 or not all(parts) or parsed.query or parsed.fragment:\n        raise ValueError(\"Collection accepts public https://github.com/owner/repository URLs only\")\n    return f\"https://github.com/{parts[0]}/{parts[1]}\"\n\n\ndef cached_repo(spec, cache_dir, download_missing=False):\n    url = canonical_repo_url(spec[\"repo_url\"])\n    cache_name = repo_path(spec[\"cache_name\"])\n    if \"/\" in cache_name:\n        raise ValueError(\"Cache names must be a single path component\")\n    path = (Path(cache_dir).resolve() / cache_name)\n    if not (path / \".git\").is_dir():\n        if not download_missing:\n            raise FileNotFoundError(f\"Missing Git cache: {path}. Download public history explicitly first.\")\n        path.parent.mkdir(parents=True, exist_ok=True)\n        subprocess.run([\"git\", \"clone\", \"--no-checkout\", \"--single-branch\", url + \".git\", str(path)], check=True, timeout=240)\n    repo = Repo(path)\n    actual_url = canonical_repo_url(repo.remotes.origin.url)\n    if actual_url.lower() != url.lower():\n        repo.close()\n        raise ValueError(\"Cached repository origin does not match its configured identity\")\n    return repo\n\n\ndef changed_paths(repo, commit):\n    if not commit.parents:\n        return []\n    output = repo.git.diff(\"--no-ext-diff\", \"--no-textconv\", \"--name-status\", \"-z\", \"-M\", commit.parents[0].hexsha, commit.hexsha)\n    fields = output.split(\"\\0\")\n    changes = []\n    index = 0\n    while index < len(fields) and fields[index]:\n        status = fields[index]\n        index += 1\n        before = fields[index]\n        index += 1\n        if status.startswith((\"R\", \"C\")):\n            after = fields[index]\n            index += 1\n        else:\n            after = before\n        if is_supported_source_path(before) or is_supported_source_path(after):\n            changes.append({\"change_type\": status, \"path_before\": before, \"path_after\": after})\n    return changes\n\n\ndef patch_for_event(repo, event):\n    return repo.git.diff(\"--no-ext-diff\", \"--no-textconv\", \"--no-color\", \"-M\", event[\"parent_sha\"], event[\"commit_sha\"], \"--\", f\":(literal){event['path_before']}\", f\":(literal){event['path_after']}\")\n\n\ndef source_blobs(tree):\n    stack = [tree]\n    blobs = []\n    while stack:\n        for item in stack.pop():\n            if should_exclude_path(item.path):\n                continue\n            if item.type == \"tree\":\n                stack.append(item)\n            elif item.type == \"blob\" and item.mode != 0o120000 and is_supported_source_path(item.path):\n                blobs.append(item)\n    return blobs\n\n\ndef collect_repository(repo, repo_url, config, patch_dir=None):\n    \"\"\"Read an already-local Git cache. No checkout, fetch, source import, or labels.\"\"\"\n    repo_url = canonical_repo_url(repo_url)\n    head = repo.head.commit.hexsha\n    chain = list(repo.iter_commits(head, first_parent=True, reverse=True))\n    dates = [as_utc(commit.committed_datetime) for commit in chain]\n    as_of = as_utc(config[\"as_of\"])\n    allowed = [i for i, stamp in enumerate(dates) if stamp <= as_of]\n    if not allowed:\n        raise ValueError(\"No history is observable at the requested cutoff\")\n    observed_index = allowed[-1]\n    chain, dates = chain[:observed_index + 1], dates[:observed_index + 1]\n    observed_through = dates[-1]\n    is_shallow = repo.git.rev_parse(\"--is-shallow-repository\").strip() == \"true\"\n    snapshots = []\n    seen = set()\n    for requested in config[\"snapshot_dates\"]:\n        request_time = as_utc(requested)\n        possible = [i for i, stamp in enumerate(dates) if stamp <= min(request_time, as_of)]\n        if not possible:\n            continue\n        index = possible[-1]\n        if chain[index].hexsha not in seen:\n            snapshots.append((index, request_time))\n            seen.add(chain[index].hexsha)\n    if not snapshots:\n        raise ValueError(\"No configured snapshot exists in the observed history\")\n\n    horizon = int(config.get(\"horizon_days\", 90))\n    limit = int(config.get(\"max_files_per_snapshot\", 100))\n    if horizon < 1 or limit < 1:\n        raise ValueError(\"Horizon and sample size must be positive\")\n    extractor = HistoryExtractor(repo)\n    static_cache = OrderedDict()\n    rows, events, snapshot_metadata = [], {}, []\n    change_cache = {}\n    for snapshot_index, requested in snapshots:\n        snapshot = chain[snapshot_index]\n        stamp = dates[snapshot_index]\n        end = stamp + timedelta(days=horizon)\n        eligible = source_blobs(snapshot.tree)\n        # Label-blind deterministic sample; no future outcomes enter selection.\n        eligible.sort(key=lambda blob: stable_id(config.get(\"sample_seed\", 42), repo_url, snapshot.hexsha, blob.path))\n        selected = eligible[:limit]\n        snapshot_metadata.append({\"source_commit_used\": snapshot.hexsha, \"snapshot_at\": stamp.isoformat(), \"requested_at\": requested.isoformat(), \"eligible_files\": len(eligible), \"sampled_files\": len(selected), \"omitted_by_sampling\": max(0, len(eligible) - limit)})\n        current_identity = {blob.path: blob.path for blob in selected}\n        row_events = {blob.path: [] for blob in selected}\n        ambiguous = is_shallow or any(dates[i] <= stamp or (dates[i] < dates[i - 1] and min(dates[i], dates[i - 1]) <= end) for i in range(snapshot_index + 1, len(chain)))\n        for index in range(snapshot_index + 1, len(chain)):\n            if not stamp < dates[index] <= end:\n                continue\n            commit = chain[index]\n            if commit.hexsha not in change_cache:\n                change_cache[commit.hexsha] = changed_paths(repo, commit)\n            changes = change_cache[commit.hexsha]\n            # Apply renames as a group so order cannot alias one identity to another.\n            next_identity = dict(current_identity)\n            for change in changes:\n                status = change[\"change_type\"]\n                before, after = change[\"path_before\"], change[\"path_after\"]\n                original = current_identity.get(before)\n                if original is None or status.startswith((\"A\", \"C\")):\n                    continue\n                identifier = review_key(repo_url, commit.hexsha, before, after)\n                if identifier not in events:\n                    message = commit.message.strip()\n                    events[identifier] = {\n                        \"event_id\": identifier, \"repo_url\": repo_url,\n                        \"commit_sha\": commit.hexsha, \"parent_sha\": commit.parents[0].hexsha,\n                        \"committed_at\": dates[index].isoformat(), \"subject\": message.splitlines()[0] if message else \"\",\n                        **change, \"candidate\": is_fix_candidate(message), \"references\": references(message),\n                        \"reference_status\": \"unverified_issue_or_pr_reference\",\n                        \"commit_url\": f\"{repo_url}/commit/{commit.hexsha}\",\n                    }\n                    if events[identifier][\"candidate\"]:\n                        patch = patch_for_event(repo, events[identifier])\n                        events[identifier][\"diff_sha256\"] = hashlib.sha256(patch.encode(\"utf-8\")).hexdigest()\n                        if patch_dir is not None:\n                            Path(patch_dir).mkdir(parents=True, exist_ok=True)\n                            (Path(patch_dir) / f\"{identifier}.patch\").write_text(patch, encoding=\"utf-8\")\n                row_events[original].append(identifier)\n                if status.startswith(\"R\"):\n                    if not is_supported_source_path(after):\n                        ambiguous = True\n                    next_identity.pop(before, None)\n                    if after in current_identity and current_identity[after] != original:\n                        ambiguous = True\n                    next_identity[after] = original\n                elif status.startswith(\"D\"):\n                    next_identity.pop(before, None)\n            current_identity = next_identity\n\n        for blob in selected:\n            key = (blob.hexsha, Path(blob.path).suffix.lower())\n            if key not in static_cache:\n                if blob.size > MAX_SOURCE_BYTES:\n                    static = {**dict.fromkeys(STATIC_FEATURES), \"feature_schema_version\": \"source-v2\", \"static_status\": \"unavailable\", \"static_error\": \"oversized_source\", \"language\": config.get(\"language\", \"unknown\")}\n                else:\n                    try:\n                        data = blob.data_stream.read()\n                        static = extract_source_bytes(data, blob.path)\n                        static[\"source_sha256\"] = hashlib.sha256(data).hexdigest()\n                    except (UnicodeError, ValueError):\n                        static = {**dict.fromkeys(STATIC_FEATURES), \"feature_schema_version\": \"source-v2\", \"static_status\": \"unavailable\", \"static_error\": \"unreadable_source\", \"language\": config.get(\"language\", \"unknown\")}\n                static_cache[key] = static\n                if len(static_cache) > 512:\n                    static_cache.popitem(last=False)\n            static = dict(static_cache[key])\n            reason = test_file_reason(blob.path)\n            row = {**static, **extractor.extract_for_file(snapshot, blob.path),\n                   \"sample_id\": stable_id(repo_url, snapshot.hexsha, blob.path),\n                   \"repo_url\": repo_url, \"repo_name\": repo_url.split(\"github.com/\")[1],\n                   \"file_path\": blob.path, \"source_commit_used\": snapshot.hexsha,\n                   \"source_blob_sha\": blob.hexsha, \"snapshot_at\": stamp.isoformat(),\n                   \"snapshot_requested_at\": requested.isoformat(),\n                   \"feature_cutoff_sha\": snapshot.hexsha, \"feature_cutoff_at\": stamp.isoformat(),\n                   \"observation_tip_sha\": chain[-1].hexsha, \"observed_through\": observed_through.isoformat(),\n                   \"outcome_history_complete\": not ambiguous,\n                   \"future_event_ids\": sorted(set(row_events[blob.path])),\n                   \"is_potential_test_file\": bool(reason), \"test_file_reason\": reason,\n                   \"horizon_days\": horizon}\n            rows.append(row)\n    info = {\"repo_url\": repo_url, \"collection_head_sha\": head, \"observation_tip_sha\": chain[-1].hexsha,\n            \"observed_through\": observed_through.isoformat(), \"as_of\": as_of.isoformat(),\n            \"is_shallow\": is_shallow, \"first_parent_commits\": len(chain), \"snapshots\": snapshot_metadata}\n    return rows, list(events.values()), info\n\n\ndef apply_labels(rows, events, reviews):\n    review_index = validate_reviews(reviews)\n    event_index = {event[\"event_id\"]: dict(event) for event in events}\n    if len(event_index) != len(events):\n        raise ValueError(\"Duplicate event identities\")\n    for identifier, review in review_index.items():\n        if identifier not in event_index:\n            raise ValueError(\"Review does not refer to a collected event\")\n        event = event_index[identifier]\n        if review[\"decision\"] != \"pending\" and review[\"diff_sha256\"] != event.get(\"diff_sha256\"):\n            raise ValueError(\"Review diff digest does not match collected evidence\")\n        if review[\"decision\"] == \"accept_fix\" and not event[\"candidate\"]:\n            raise ValueError(\"Only a collected fix candidate can be accepted\")\n        event[\"review_decision\"] = review[\"decision\"]\n    labeled = []\n    seen = set()\n    for raw in rows:\n        row = dict(raw)\n        if row[\"sample_id\"] in seen:\n            raise ValueError(\"Duplicate snapshot/file identity; refusing to choose a conflicting label\")\n        seen.add(row[\"sample_id\"])\n        future = [event_index[identifier] for identifier in row[\"future_event_ids\"]]\n        outcome = label_window(row[\"snapshot_at\"], row[\"observed_through\"], future, row[\"horizon_days\"], row[\"outcome_history_complete\"])\n        row.update(outcome)\n        reasons = []\n        if row[\"label_status\"] != \"labeled\":\n            reasons.append(row[\"label_reason\"])\n        if row.get(\"static_status\") != \"ok\":\n            reasons.append(\"unavailable_static_metrics\")\n        if row[\"history_coverage\"][\"status\"] != \"complete\":\n            reasons.append(\"incomplete_feature_history\")\n        row[\"training_eligible\"] = not reasons\n        row[\"ineligible_reasons\"] = reasons\n        row[\"feature_missing_columns\"] = [name for name in FEATURE_COLUMNS if row.get(name) is None]\n        labeled.append(row)\n    return labeled\n\n\ndef save_dataset(output_dir, rows, events, reviews, collection):\n    output_dir = Path(output_dir)\n    output_dir.mkdir(parents=True, exist_ok=True)\n    labeled = apply_labels(rows, events, reviews)\n    frame = pd.DataFrame(labeled)\n    if frame.empty:\n        raise ValueError(\"No snapshot rows were collected\")\n    for column in JSON_COLUMNS:\n        frame[column] = frame[column].map(lambda value: json.dumps(value, sort_keys=True, ensure_ascii=True))\n    frame[\"defect\"] = pd.array(frame[\"defect\"], dtype=\"Int64\")\n    frame.to_csv(output_dir / \"dataset.csv\", index=False)\n    write_jsonl(output_dir / \"feature_rows.jsonl\", rows)\n    write_jsonl(output_dir / \"events.jsonl\", events)\n    write_json(output_dir / \"label_reviews.json\", {\"schema_version\": 1, \"reviews\": reviews})\n    write_json(output_dir / \"collection_manifest.json\", collection)\n    unknown = Counter(row[\"label_reason\"] for row in labeled if row[\"defect\"] is None)\n    manifest = {\n        \"schema_version\": 1, \"label_schema_version\": LABEL_SCHEMA, \"feature_schema_version\": \"source-v2\",\n        \"target\": \"file participation in a reviewed bug-fix commit within the next fixed observation window; not proof of a latent defect\",\n        \"negative_meaning\": \"no observed qualifying fix during a completely observed window; not guaranteed defect-free\",\n        \"model_feature_columns\": FEATURE_COLUMNS,\n        \"excluded_from_model\": \"all identifiers, dates, outcome/evidence/review fields and labels\",\n        \"rows\": len(labeled), \"label_counts\": {\"0\": sum(r[\"defect\"] == 0 for r in labeled), \"1\": sum(r[\"defect\"] == 1 for r in labeled), \"unknown\": sum(r[\"defect\"] is None for r in labeled)},\n        \"training_eligible_rows\": sum(r[\"training_eligible\"] for r in labeled),\n        \"eligible_label_counts\": {str(label): sum(r[\"training_eligible\"] and r[\"defect\"] == label for r in labeled) for label in [0, 1]},\n        \"unknown_reasons\": dict(unknown), \"repositories\": collection[\"repositories\"],\n        \"review_counts\": dict(Counter(r[\"decision\"] for r in reviews)),\n        \"reviewer_kinds\": sorted({r.get(\"reviewer_kind\", \"not_decided\") for r in reviews}),\n        \"packages\": {name: metadata.version(name) for name in [\"pandas\", \"GitPython\", \"lizard\"]},\n        \"labeling_code_sha256\": code_fingerprints(),\n    }\n    protected = [\"dataset.csv\", \"feature_rows.jsonl\", \"events.jsonl\", \"label_reviews.json\", \"collection_manifest.json\"]\n    manifest[\"files\"] = {name: {\"sha256\": file_hash(output_dir / name), \"bytes\": (output_dir / name).stat().st_size} for name in protected}\n    write_json(output_dir / \"dataset_manifest.json\", manifest)\n    return manifest\n\n\ndef collect(config, cache_dir, output_dir, download_missing=False):\n    output_dir = Path(output_dir)\n    if (output_dir / \"dataset_manifest.json\").exists():\n        raise FileExistsError(\"Use a new output directory to preserve an existing dataset version\")\n    fingerprints = code_fingerprints()\n    implementation = {path: (PROJECT_DIR / path).read_text(encoding=\"utf-8\") for path in fingerprints}\n    rows, events, repository_info = [], [], []\n    for spec in config[\"repositories\"]:\n        print(f\"Collecting pinned local snapshots: {spec['repo_url']}\", flush=True)\n        with cached_repo(spec, cache_dir, download_missing) as repo:\n            config_for_repo = {**config, \"language\": spec.get(\"language\", \"unknown\")}\n            part, evidence, info = collect_repository(repo, spec[\"repo_url\"], config_for_repo, PROJECT_DIR / \".local/phase3-review-patches\")\n            rows.extend(part)\n            events.extend(evidence)\n            repository_info.append(info)\n            print(f\"  {len(part)} file snapshots, {sum(e['candidate'] for e in evidence)} file-level fix candidates\", flush=True)\n    if code_fingerprints() != fingerprints:\n        raise RuntimeError(\"Collector implementation changed during collection; rerun before publishing a dataset\")\n    collection = {\"schema_version\": 1, \"config\": config, \"repositories\": repository_info, \"collection_code_sha256\": fingerprints, \"implementation_sources\": implementation, \"sampling\": \"stable SHA-256 rank of seed/repository/snapshot/path, independent of future labels\", \"source_execution\": False}\n    return save_dataset(output_dir, rows, events, [], collection)\n\n\ndef relabel(output_dir, reviews_path):\n    output_dir = Path(output_dir)\n    reviews = read_json(reviews_path)[\"reviews\"]\n    # Validate all decisions before changing the current revision or its backup.\n    apply_labels(read_jsonl(output_dir / \"feature_rows.jsonl\"), read_jsonl(output_dir / \"events.jsonl\"), reviews)\n    # Keep the previous exported revision before applying a review update.\n    previous = output_dir / \"previous_revision\"\n    previous.mkdir(exist_ok=True)\n    import shutil\n    for name in [\"dataset.csv\", \"dataset_manifest.json\", \"label_reviews.json\"]:\n        if (output_dir / name).is_file():\n            shutil.copy2(output_dir / name, previous / name)\n    return save_dataset(output_dir, read_jsonl(output_dir / \"feature_rows.jsonl\"), read_jsonl(output_dir / \"events.jsonl\"), reviews, read_json(output_dir / \"collection_manifest.json\"))\n\n\ndef audit_queue(output_dir, limit=24):\n    output_dir = Path(output_dir)\n    events = [event for event in read_jsonl(output_dir / \"events.jsonl\") if event[\"candidate\"]]\n    decided = {review_key(r[\"repo_url\"], r[\"commit_sha\"], r[\"path_before\"], r[\"path_after\"]) for r in read_json(output_dir / \"label_reviews.json\")[\"reviews\"] if r[\"decision\"] != \"pending\"}\n    events = [event for event in events if event[\"event_id\"] not in decided]\n    by_repo = {}\n    for event in sorted(events, key=lambda event: event[\"event_id\"]):\n        by_repo.setdefault(event[\"repo_url\"], []).append(event)\n    selected = []\n    while len(selected) < limit and any(by_repo.values()):\n        for bucket in by_repo.values():\n            if bucket and len(selected) < limit:\n                selected.append({**bucket.pop(0), \"decision\": \"pending\", \"reviewer\": \"\", \"reviewer_kind\": \"\", \"reviewed_at\": \"\", \"rationale\": \"\", \"evidence_kind\": \"\"})\n    write_json(output_dir / \"audit_queue.json\", {\"schema_version\": 1, \"reviews\": selected})\n    return selected\n",
+    "ml_workspace/scripts/labeling.py": "\"\"\"Conservative future-fix outcome labels; never equate a normal commit with clean code.\"\"\"\nfrom datetime import datetime, timedelta, timezone\nimport hashlib\nimport json\nimport re\n\nLABEL_SCHEMA = \"snapshot-future-fix-v3\"\nCANDIDATE_PATTERN = re.compile(r\"\\b(?:fix(?:e[ds]|ing)?|bugs?|bugfix|defect|fault|crash(?:es)?|regression|incorrect|broken|failure|exception|error|workaround|segfault|correct(?:s|ed|ing|ion)?|repair(?:s|ed|ing)?)\\b\", re.I)\nREFERENCE_PATTERN = re.compile(r\"https://github\\.com/[\\w.-]+/[\\w.-]+/(?:issues|pull)/\\d+|(?<!\\w)#\\d+\")\n\n\ndef as_utc(value):\n    if isinstance(value, str):\n        value = datetime.fromisoformat(value.replace(\"Z\", \"+00:00\"))\n    if value.tzinfo is None:\n        raise ValueError(\"Timestamps must explicitly include a UTC offset\")\n    return value.astimezone(timezone.utc)\n\n\ndef stable_id(*values):\n    return hashlib.sha256(json.dumps(values, ensure_ascii=True, separators=(\",\", \":\")).encode()).hexdigest()\n\n\ndef is_fix_candidate(message):\n    return bool(CANDIDATE_PATTERN.search(message or \"\"))\n\n\ndef references(message):\n    # Bare # references can be PRs or issues. They are not confirmed issue evidence.\n    return sorted(set(REFERENCE_PATTERN.findall(message or \"\")))\n\n\ndef review_key(repo_url, commit_sha, path_before, path_after):\n    return stable_id(repo_url.rstrip(\"/\").removesuffix(\".git\"), commit_sha, path_before, path_after)\n\n\ndef validate_reviews(reviews):\n    seen = set()\n    for review in reviews:\n        identifier = review_key(review[\"repo_url\"], review[\"commit_sha\"], review[\"path_before\"], review[\"path_after\"])\n        if identifier in seen:\n            raise ValueError(\"Duplicate or conflicting file-level review records\")\n        seen.add(identifier)\n        if review[\"decision\"] not in {\"accept_fix\", \"reject_fix\", \"pending\"}:\n            raise ValueError(\"Invalid review decision\")\n        if review[\"decision\"] != \"pending\":\n            required = [\"reviewer\", \"reviewer_kind\", \"reviewed_at\", \"rationale\", \"diff_sha256\"]\n            if any(not review.get(name) for name in required):\n                raise ValueError(\"Decided reviews require reviewer, time, rationale and a pinned diff digest\")\n            as_utc(review[\"reviewed_at\"])\n            if review[\"reviewer_kind\"] not in {\"human\", \"assistant\"}:\n                raise ValueError(\"Reviewer kind must distinguish human and assistant review\")\n            if review[\"decision\"] == \"accept_fix\" and not review.get(\"evidence_kind\"):\n                raise ValueError(\"Accepted fixes require an explicit evidence kind\")\n    return {review_key(r[\"repo_url\"], r[\"commit_sha\"], r[\"path_before\"], r[\"path_after\"]): r for r in reviews}\n\n\ndef label_window(snapshot_at, observed_through, events, horizon_days=90, coverage_complete=True):\n    \"\"\"Events are already matched to this file's identity along first-parent ancestry.\n\n    Only complete windows receive 0/1 labels. Unreviewed matching candidates censor\n    negatives. Positives mean participation in a reviewed future fix, not proven bugs.\n    \"\"\"\n    if horizon_days < 1:\n        raise ValueError(\"horizon_days must be positive\")\n    start = as_utc(snapshot_at)\n    end = start + timedelta(days=horizon_days)\n    observed = as_utc(observed_through)\n    future = [e for e in events if start < as_utc(e[\"committed_at\"]) <= end]\n    accepted = [e for e in future if e.get(\"review_decision\") == \"accept_fix\"]\n    unresolved = [e for e in future if e.get(\"candidate\") and e.get(\"review_decision\") not in {\"accept_fix\", \"reject_fix\"}]\n    reason = \"\"\n    if not coverage_complete:\n        reason = \"incomplete_or_ambiguous_git_history\"\n    elif observed < end:\n        reason = \"incomplete_future_window\"\n    elif accepted:\n        reason = \"reviewed_future_fix\"\n    elif unresolved:\n        reason = \"unreviewed_future_fix_candidate\"\n    else:\n        reason = \"no_observed_qualifying_fix\"\n    label = 1 if reason == \"reviewed_future_fix\" else 0 if reason == \"no_observed_qualifying_fix\" else None\n    return {\n        \"defect\": label,\n        \"label_status\": \"labeled\" if label is not None else \"unknown\",\n        \"label_reason\": reason,\n        \"label_schema_version\": LABEL_SCHEMA,\n        \"label_window_start\": start.isoformat(),\n        \"label_window_end\": end.isoformat(),\n        \"observed_through\": observed.isoformat(),\n        \"horizon_days\": horizon_days,\n        \"qualifying_fix_ids\": sorted({e[\"event_id\"] for e in accepted}),\n        \"unreviewed_candidate_ids\": sorted({e[\"event_id\"] for e in unresolved}),\n        \"future_event_ids\": sorted({e[\"event_id\"] for e in future}),\n    }\n",
+    "shared/feature_extraction.py": "\"\"\"Corrected source measurements: Python AST/tokenize and Lizard for Java/C++.\n\nObject-oriented metrics remain explicitly documented proxies. No source code is executed.\n\"\"\"\nimport ast\nimport io\nimport os\nfrom pathlib import Path\nimport re\nimport tokenize\n\nimport lizard\nimport pandas as pd\n\nfrom shared.legacy_metrics import LegacyStaticExtractor\nfrom shared.model_inputs import FEATURE_SCHEMA\nfrom shared.source_paths import LANGUAGE_BY_EXTENSION, is_supported_source_path, repo_path, safe_source_file, should_exclude_path, test_file_reason\n\nSTATIC_FEATURES = [\"nosi\", \"dit\", \"cbo\", \"rfc\", \"loc\", \"comparisonsQty\", \"returnQty\", \"wmc\", \"lcom\", \"totalMethods\", \"loopQty\", \"assignmentsQty\", \"maxNestedBlocks\", \"cyclomatic_complexity\", \"max_function_complexity\"]\nMAX_SOURCE_BYTES = 2 * 1024 * 1024\n\n\ndef python_metrics(code):\n    tree = ast.parse(code)\n    nodes = list(ast.walk(tree))\n    functions = [n for n in nodes if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]\n    classes = [n for n in nodes if isinstance(n, ast.ClassDef)]\n    docstring_spans = []\n    for node in [tree, *functions, *classes]:\n        if node.body and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):\n            doc = node.body[0]\n            docstring_spans.append((doc.lineno, doc.col_offset, doc.end_lineno, doc.end_col_offset))\n    code_lines = set()\n    depth = max_depth = 0\n    for token in tokenize.generate_tokens(io.StringIO(code).readline):\n        if token.type == tokenize.INDENT:\n            depth += 1\n            max_depth = max(max_depth, depth)\n        elif token.type == tokenize.DEDENT:\n            depth -= 1\n        elif token.type not in {tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE, tokenize.ENDMARKER, tokenize.ENCODING}:\n            if not any((start, col) <= token.start and token.end <= (end, endcol) for start, col, end, endcol in docstring_spans):\n                code_lines.update(range(token.start[0], token.end[0] + 1))\n\n    def decision_count(node):\n        count = 0\n        for child in ast.iter_child_nodes(node):\n            # Nested definitions have their own base complexity and are counted once.\n            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\n                continue\n            if isinstance(child, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler, ast.IfExp)):\n                count += 1\n            elif isinstance(child, ast.BoolOp):\n                count += len(child.values) - 1\n            elif isinstance(child, ast.comprehension):\n                count += 1 + len(child.ifs)\n            elif isinstance(child, ast.match_case):\n                # A plain wildcard/default is not an additional decision.\n                if not isinstance(child.pattern, ast.MatchAs) or child.pattern.pattern is not None:\n                    count += 1\n                if child.guard is not None:\n                    count += 1\n            count += decision_count(child)\n        return count\n\n    complexities = [1 + decision_count(ast.Module(body=function.body, type_ignores=[])) for function in functions]\n    # Module/class executable decisions are separate from function bodies.\n    outside = decision_count(tree) + sum(decision_count(cls) for cls in classes)\n    total_complexity = sum(complexities) + outside\n    if not functions and code_lines:\n        total_complexity += 1\n    field_names = {n.attr for n in nodes if isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Store) and isinstance(n.value, ast.Name) and n.value.id == \"self\"}\n    class_names = {c.name for c in classes}\n    calls = [n.func for n in nodes if isinstance(n, ast.Call)]\n    imports = sum(isinstance(n, (ast.Import, ast.ImportFrom)) for n in nodes)\n    object_calls = sum(isinstance(n, ast.Name) and n.id in class_names for n in calls)\n    return {\n        \"nosi\": sum(isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id[:1].isupper() for n in calls),\n        \"dit\": 2 if any(c.bases for c in classes) else 1,\n        \"cbo\": imports + object_calls,\n        \"rfc\": sum(isinstance(n, ast.Attribute) for n in calls),\n        \"loc\": len(code_lines),\n        \"comparisonsQty\": sum(len(n.ops) for n in nodes if isinstance(n, ast.Compare)),\n        \"returnQty\": sum(isinstance(n, ast.Return) for n in nodes),\n        \"wmc\": total_complexity,\n        \"lcom\": max(0, len(functions) - len(field_names)),\n        \"totalMethods\": len(functions),\n        \"loopQty\": sum(isinstance(n, (ast.For, ast.AsyncFor, ast.While, ast.comprehension)) for n in nodes),\n        \"assignmentsQty\": sum(isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.NamedExpr)) for n in nodes),\n        \"maxNestedBlocks\": max_depth,\n        \"cyclomatic_complexity\": total_complexity,\n        \"max_function_complexity\": max(complexities, default=0),\n    }\n\n\ndef strip_c_like_literals(code):\n    # Preserve newlines/columns; protect // inside literals and C++ raw strings.\n    pattern = r'R\"([^ ()\\\\\\t\\r\\n]{0,16})\\([\\s\\S]*?\\)\\1\"|\"\"\"[\\s\\S]*?\"\"\"|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\"|\\'(?:\\\\[\\s\\S]|[^\\'\\\\])*\\'|//[^\\n]*|/\\*[\\s\\S]*?\\*/'\n    return re.sub(pattern, lambda m: \"\".join(\"\\n\" if ch == \"\\n\" else \" \" for ch in m.group()), code)\n\n\ndef brace_metrics(code, filename):\n    analysis = lizard.analyze_file.analyze_source_code(filename, code)\n    functions = analysis.function_list\n    clean = strip_c_like_literals(code)\n    is_java = filename.lower().endswith(\".java\")\n    # Only unambiguous comparison operators: < and > may be generic/template brackets.\n    comparisons = len(re.findall(r\"==|!=|<=|>=\", clean))\n    imports = len(re.findall(r\"\\bimport\\s+\", clean)) if is_java else len(re.findall(r\"^\\s*#\\s*include\\b|^\\s*using\\s+namespace\\b\", clean, re.M))\n    fields = len(re.findall(r\"\\b(?:private|public|protected)\\s+[\\w<>\\[\\]]+\\s+\\w+\\s*;\", clean))\n    complexity = sum(f.cyclomatic_complexity for f in functions)\n    depth = max_depth = 0\n    for ch in clean:\n        if ch == \"{\":\n            depth += 1\n            max_depth = max(depth, max_depth)\n        elif ch == \"}\":\n            depth = max(0, depth - 1)\n    return {\n        \"nosi\": len(re.findall(r\"\\b[A-Z]\\w*(?:\\.|::)\\w+\\s*\\(\", clean)),\n        \"dit\": 2 if re.search(r\"\\bextends\\b|\\bclass\\s+\\w+\\s*:\\s*(?:public|private|protected)\\b\", clean) else 1,\n        \"cbo\": imports + len(re.findall(r\"\\bnew\\s+\\w+\", clean)),\n        \"rfc\": len(re.findall(r\"(?:\\.|->|::)\\s*\\w+\\s*\\(\", clean)),\n        \"loc\": analysis.nloc,\n        \"comparisonsQty\": comparisons,\n        \"returnQty\": len(re.findall(r\"\\breturn\\b\", clean)),\n        \"wmc\": complexity,\n        \"lcom\": max(0, len(functions) - fields),\n        \"totalMethods\": len(functions),\n        \"loopQty\": len(re.findall(r\"\\b(?:for|while)\\s*\\(\", clean)),\n        \"assignmentsQty\": len(re.findall(r\"(?<![=!<>])=(?!=)\", clean)),\n        \"maxNestedBlocks\": max_depth,\n        \"cyclomatic_complexity\": complexity,\n        \"max_function_complexity\": max((f.cyclomatic_complexity for f in functions), default=0),\n    }\n\n\ndef extract_source_file(file_path, include_legacy=False):\n    path = Path(file_path)\n    if path.stat().st_size > MAX_SOURCE_BYTES:\n        raise ValueError(\"Source file exceeds the 2 MiB measurement limit\")\n    result = extract_source_bytes(path.read_bytes(), str(path))\n    if include_legacy:\n        result[\"legacy_model_features\"] = LegacyStaticExtractor().extract_from_file(str(path), path.suffix.lower())\n    return result\n\n\ndef extract_source_bytes(data, filename):\n    \"\"\"Measure the exact Git blob without checkout, imports, or executing source.\"\"\"\n    path = Path(filename)\n    extension = path.suffix.lower()\n    if extension not in LANGUAGE_BY_EXTENSION:\n        raise ValueError(f\"Unsupported source extension: {extension}\")\n    if len(data) > MAX_SOURCE_BYTES:\n        raise ValueError(\"Source file exceeds the 2 MiB measurement limit\")\n    result = {\"file_path\": str(path), \"language\": LANGUAGE_BY_EXTENSION[extension], \"feature_schema_version\": FEATURE_SCHEMA, \"static_status\": \"ok\", \"static_error\": \"\", \"complexity_method\": \"python-ast-v2\" if extension == \".py\" else \"lizard-v2\"}\n    try:\n        encoding = tokenize.detect_encoding(io.BytesIO(data).readline)[0] if extension == \".py\" else \"utf-8-sig\"\n        code = data.decode(encoding, errors=\"strict\")\n        result.update(python_metrics(code) if extension == \".py\" else brace_metrics(code, path.name.lower()))\n    except (SyntaxError, tokenize.TokenError, IndentationError, RecursionError):\n        result.update(dict.fromkeys(STATIC_FEATURES))\n        result.update(static_status=\"unavailable\", static_error=\"Source could not be parsed; metrics are unavailable\")\n    reason = test_file_reason(str(path))\n    result.update(is_potential_test_file=bool(reason), test_file_reason=reason)\n    return result\n\n\ndef scan_project(project_path, target_files=None, max_files=None, include_legacy=False):\n    root = Path(project_path).resolve()\n    if max_files is not None and max_files < 1:\n        raise ValueError(\"max_files must be positive or None\")\n    coverage = {\"eligible_files\": 0, \"scanned_files\": 0, \"omitted_due_to_limit\": 0, \"unreadable_files\": 0, \"unsafe_paths\": 0, \"oversized_files\": 0, \"unavailable_static_files\": 0, \"max_files\": max_files}\n\n    def candidates():\n        if target_files is not None:\n            yield from sorted(set(str(p).replace(\"\\\\\", \"/\") for p in target_files))\n            return\n        for current, directories, files in os.walk(root, followlinks=False):\n            directories[:] = sorted(d for d in directories if not should_exclude_path(d) and not (Path(current) / d).is_symlink())\n            for name in sorted(files):\n                yield (Path(current) / name).relative_to(root).as_posix()\n\n    rows = []\n    attempts = 0\n    for relative in candidates():\n        try:\n            relative = repo_path(relative)\n        except ValueError:\n            coverage[\"unsafe_paths\"] += 1\n            continue\n        if not is_supported_source_path(relative):\n            continue\n        try:\n            path = safe_source_file(root, relative)\n        except ValueError:\n            coverage[\"unsafe_paths\"] += 1\n            continue\n        if not path.is_file():\n            continue\n        coverage[\"eligible_files\"] += 1\n        if max_files is not None and attempts >= max_files:\n            coverage[\"omitted_due_to_limit\"] += 1\n            continue\n        attempts += 1\n        try:\n            if path.stat().st_size > MAX_SOURCE_BYTES:\n                coverage[\"oversized_files\"] += 1\n                continue\n            row = extract_source_file(path, include_legacy=include_legacy)\n        except (OSError, UnicodeError):\n            coverage[\"unreadable_files\"] += 1\n            continue\n        row[\"file_path\"] = relative\n        reason = test_file_reason(relative)\n        row.update(is_potential_test_file=bool(reason), test_file_reason=reason)\n        coverage[\"unavailable_static_files\"] += row[\"static_status\"] != \"ok\"\n        rows.append(row)\n    coverage[\"scanned_files\"] = len(rows)\n    coverage[\"complete\"] = coverage[\"eligible_files\"] == len(rows) and coverage[\"unsafe_paths\"] == 0 and coverage[\"unavailable_static_files\"] == 0\n    frame = pd.DataFrame(rows)\n    frame.attrs[\"scan_coverage\"] = coverage\n    return frame\n",
+    "shared/process_metrics.py": "\"\"\"Bounded, first-parent, rename-aware file history, shared by collection and serving.\"\"\"\nfrom collections import OrderedDict\nfrom datetime import timezone\nfrom pathlib import Path\nimport re\n\nPROCESS_FEATURES = [\"file_change_count\", \"file_bug_fix_count\", \"recent_file_change_count\", \"days_since_last_change\", \"last_change_lines_added\", \"last_change_lines_deleted\", \"last_change_churn\", \"last_change_file_count\", \"author_file_change_count\"]\nBUG_KEYWORDS = (\"fix\", \"fixed\", \"fixes\", \"bug\", \"bugfix\", \"defect\", \"fault\", \"crash\", \"exception\", \"error\", \"failure\", \"broken\", \"incorrect\")\n\n\ndef is_bug_fix_message(message):\n    return bool(re.search(r\"\\b(?:\" + \"|\".join(BUG_KEYWORDS) + r\")\\b\", message or \"\", re.I))\n\n\ndef author_key(commit):\n    return f\"{commit.author.name} {commit.author.email}\".strip().lower()\n\n\ndef utc(value):\n    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)\n\n\ndef parse_numstat(output):\n    \"\"\"Parse NUL-separated numstat; rename paths can contain spaces or tabs.\"\"\"\n    fields = output.split(\"\\0\")\n    changes = []\n    index = 0\n    while index < len(fields) and fields[index]:\n        added, deleted, path = fields[index].split(\"\\t\", 2)\n        index += 1\n        if path:\n            old_path = new_path = path\n        else:\n            old_path, new_path = fields[index:index + 2]\n            index += 2\n        changes.append({\"old_path\": old_path, \"new_path\": new_path, \"added\": None if added == \"-\" else int(added), \"deleted\": None if deleted == \"-\" else int(deleted)})\n    return changes\n\n\ndef parse_history_log(output):\n    \"\"\"Read NUL-delimited commit/path events from one rename-following Git log.\"\"\"\n    events = []\n    for section in output.split(\"\\0SDP_COMMIT\\0\")[1:]:\n        fields = section.split(\"\\0\")\n        sha = fields[0]\n        index = 1\n        while index < len(fields):\n            status = fields[index].strip(\"\\n\")\n            index += 1\n            if not status:\n                continue\n            if status.startswith((\"R\", \"C\")):\n                old_path, new_path = fields[index:index + 2]\n                index += 2\n            else:\n                old_path = new_path = fields[index]\n                index += 1\n            events.append((sha, old_path, new_path))\n    return events\n\n\nclass HistoryExtractor:\n    def __init__(self, repo, history_limit=200, recent_days=90):\n        if history_limit < 1 or recent_days < 1:\n            raise ValueError(\"History limit and recent days must be positive\")\n        self.repo = repo\n        self.history_limit = history_limit\n        self.recent_days = recent_days\n        self._changes_cache = OrderedDict()\n\n    def _changes(self, commit):\n        if commit.hexsha in self._changes_cache:\n            self._changes_cache.move_to_end(commit.hexsha)\n            return self._changes_cache[commit.hexsha]\n        if commit.parents:\n            output = self.repo.git.diff(\"--numstat\", \"-z\", \"-M\", commit.parents[0].hexsha, commit.hexsha)\n        else:\n            output = self.repo.git.diff_tree(\"--root\", \"--no-commit-id\", \"--numstat\", \"-z\", \"-r\", \"-M\", commit.hexsha)\n        changes = parse_numstat(output)\n        self._changes_cache[commit.hexsha] = changes\n        if len(self._changes_cache) > 128:\n            self._changes_cache.popitem(last=False)\n        return changes\n\n    def extract_for_file(self, target_commit, file_path):\n        metadata = {\"policy\": \"first-parent-follow-renames-v2\", \"status\": \"complete\", \"reasons\": [], \"history_limit\": self.history_limit, \"recent_days\": self.recent_days, \"is_shallow\": None, \"recent_window_complete\": False, \"observed_file_changes\": None}\n        result = dict.fromkeys(PROCESS_FEATURES)\n        result[\"recent_change_frequency\"] = None\n        result[\"history_coverage\"] = metadata\n        try:\n            target_commit.tree / file_path\n            metadata[\"is_shallow\"] = self.repo.git.rev_parse(\"--is-shallow-repository\").strip() == \"true\"\n            # One extra entry for the excluded anchor and one to detect truncation.\n            output = self.repo.git.log(\"--follow\", \"--first-parent\", \"--format=%x00SDP_COMMIT%x00%H%x00\", \"--name-status\", \"-z\", \"-M\", f\"--max-count={self.history_limit + 2}\", target_commit.hexsha, \"--\", f\":(literal){file_path}\")\n            shallow_file = Path(self.repo.git_dir) / \"shallow\"\n            boundaries = set(shallow_file.read_text(encoding=\"ascii\").splitlines()) if shallow_file.is_file() else set()\n            entries = []\n            for sha, old_path, new_path in parse_history_log(output):\n                if sha in boundaries:\n                    # Git presents the cut boundary as a root. Its true diff is\n                    # unavailable and must not be invented as an initial addition.\n                    break\n                commit = self.repo.commit(sha)\n                if sha != target_commit.hexsha:\n                    entries.append((commit, new_path))\n            if len(entries) > self.history_limit:\n                metadata[\"reasons\"].append(\"file_history_limit\")\n                entries = entries[:self.history_limit]\n            if metadata[\"is_shallow\"]:\n                metadata[\"reasons\"].append(\"shallow_repository\")\n            anchor_date = utc(target_commit.committed_datetime)\n            ages = [(anchor_date - utc(commit.committed_datetime)).total_seconds() / 86400 for commit, _ in entries]\n            if any(age < 0 for age in ages):\n                metadata[\"reasons\"].append(\"non_monotonic_commit_dates\")\n            metadata[\"status\"] = \"truncated\" if metadata[\"reasons\"] else \"complete\"\n            metadata[\"observed_file_changes\"] = len(entries)\n            # Conservative: a shallow repository cannot prove path completeness.\n            metadata[\"recent_window_complete\"] = metadata[\"status\"] == \"complete\"\n            result.update(\n                file_change_count=len(entries),\n                file_bug_fix_count=sum(is_bug_fix_message(commit.message) for commit, _ in entries),\n                recent_file_change_count=sum(0 <= age <= self.recent_days for age in ages),\n                author_file_change_count=sum(author_key(commit) == author_key(target_commit) for commit, _ in entries),\n            )\n            if entries:\n                previous, previous_path = entries[0]\n                changes = self._changes(previous)\n                last = next((item for item in changes if item[\"new_path\"] == previous_path), None)\n                if last is None:\n                    raise ValueError(\"Previous file change could not be resolved\")\n                result.update(\n                    days_since_last_change=int(ages[0]) if ages[0] >= 0 else None,\n                    last_change_lines_added=last[\"added\"],\n                    last_change_lines_deleted=last[\"deleted\"],\n                    last_change_churn=None if last[\"added\"] is None or last[\"deleted\"] is None else last[\"added\"] + last[\"deleted\"],\n                    last_change_file_count=len(changes),\n                )\n            if metadata[\"recent_window_complete\"]:\n                result[\"recent_change_frequency\"] = result[\"recent_file_change_count\"] / self.recent_days\n        except Exception:\n            # Missing history is not a zero change count. Keep values unavailable.\n            result.update(dict.fromkeys([*PROCESS_FEATURES, \"recent_change_frequency\"]))\n            metadata.update(status=\"unavailable\", reasons=[\"history_lookup_failed\"], recent_window_complete=False, observed_file_changes=None)\n        return result\n",
+    "shared/source_paths.py": "\"\"\"Consistent repository-relative filtering and test-file classification.\"\"\"\nfrom pathlib import Path, PurePosixPath, PureWindowsPath\nimport re\n\nLANGUAGE_BY_EXTENSION = {\".py\": \"Python\", \".java\": \"Java\", \".cpp\": \"C++\", \".cc\": \"C++\", \".cxx\": \"C++\", \".hpp\": \"C++\", \".h\": \"C++\", \".hh\": \"C++\"}\nEXCLUDED_DIRECTORIES = frozenset({\".git\", \".venv\", \"venv\", \"__pycache__\", \"target\", \"build\", \"generated\", \"vendor\", \"third_party\", \"node_modules\", \"dist\"})\n\n\ndef repo_path(value):\n    value = str(value).replace(\"\\\\\", \"/\")\n    path = PurePosixPath(value)\n    if not value or path.is_absolute() or PureWindowsPath(value).drive or \"..\" in path.parts:\n        raise ValueError(\"Expected a safe repository-relative path\")\n    return path.as_posix()\n\n\ndef should_exclude_path(value):\n    try:\n        return bool({part.lower() for part in PurePosixPath(repo_path(value)).parts} & EXCLUDED_DIRECTORIES)\n    except ValueError:\n        return True\n\n\ndef is_supported_source_path(value):\n    return not should_exclude_path(value) and PurePosixPath(str(value).replace(\"\\\\\", \"/\")).suffix.lower() in LANGUAGE_BY_EXTENSION\n\n\ndef safe_source_file(root, relative_path):\n    root = Path(root).resolve()\n    relative_path = repo_path(relative_path)\n    candidate = root / relative_path\n    # Do not follow file or directory symlinks when scanning untrusted repositories.\n    if any(part.is_symlink() for part in [candidate, *candidate.parents] if part != root and root in part.parents):\n        raise ValueError(\"Symlinked source paths are excluded\")\n    resolved = candidate.resolve()\n    if not resolved.is_relative_to(root):\n        raise ValueError(\"Source path escapes repository\")\n    return resolved\n\n\ndef test_file_reason(value):\n    parts = str(value).replace(\"\\\\\", \"/\").lower().split(\"/\")\n    for part in parts[:-1]:\n        if part in {\"test\", \"tests\", \"__tests__\", \"spec\", \"specs\", \"testing\"}:\n            return f\"Path contains a common test folder: {part}\"\n    filename = parts[-1]\n    patterns = [r\"(^|[_\\-.])test[_\\-.]\", r\"[_\\-.](test|spec)\\.\", r\"(test|spec)\\.(py|java|cpp|cc|cxx|h|hpp)$\", r\"test(case)?\\.(py|cpp|cc|cxx|h|hpp)$\", r\".+tests\\.(py|cpp|cc|cxx|h|hpp)$\"]\n    if any(re.search(pattern, filename) for pattern in patterns):\n        return \"Filename matches a common test-file naming pattern\"\n    return \"\"\n"
+  },
+  "sampling": "stable SHA-256 rank of seed/repository/snapshot/path, independent of future labels",
+  "source_execution": false
+}

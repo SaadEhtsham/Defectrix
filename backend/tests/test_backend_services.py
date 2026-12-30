@@ -46,7 +46,7 @@ class RequestValidationTests(unittest.TestCase):
             PredictionRequest(
                 repo_url="https://github.com/sclorg/s2i-python-container.git",
                 commit_sha="1234567890abcdef1234567890abcdef12345678",
-                prediction_threshold=0.99,
+                prediction_threshold=1.01,
             )
 
     def test_feedback_request_requires_rating_and_message(self):

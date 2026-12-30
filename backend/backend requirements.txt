@@ -1,4 +1,6 @@
 fastapi
+python-dotenv
+lizard==1.26.2
 httpx
 uvicorn
 pandas

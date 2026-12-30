@@ -1,0 +1,60 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "Some reviews are assistant reviews, not human verification; human review remains recommended",
+    "Few eligible positive examples: treat this as a pilot corpus, not strong performance evidence"
+  ],
+  "rows": 1495,
+  "label_counts": {
+    "0": 1343,
+    "1": 12,
+    "unknown": 140
+  },
+  "training_eligible_rows": 1355,
+  "eligible_label_counts": {
+    "0": 1343,
+    "1": 12
+  },
+  "basic_training_prerequisites_met": true,
+  "per_repository": {
+    "https://github.com/fmtlib/fmt": {
+      "rows": 296,
+      "eligible_positive": 2
+    },
+    "https://github.com/gabime/spdlog": {
+      "rows": 400,
+      "eligible_positive": 4
+    },
+    "https://github.com/google/gson": {
+      "rows": 400,
+      "eligible_positive": 1
+    },
+    "https://github.com/pallets/itsdangerous": {
+      "rows": 45,
+      "eligible_positive": 0
+    },
+    "https://github.com/psf/requests": {
+      "rows": 143,
+      "eligible_positive": 3
+    },
+    "https://github.com/stleary/JSON-java": {
+      "rows": 211,
+      "eligible_positive": 2
+    }
+  },
+  "languages": {
+    "C++": 670,
+    "Java": 611,
+    "Python": 214
+  },
+  "label_reasons": {
+    "no_observed_qualifying_fix": 1343,
+    "unreviewed_future_fix_candidate": 140,
+    "reviewed_future_fix": 12
+  },
+  "test_file_rows": 691,
+  "reviewer_kinds": [
+    "assistant"
+  ]
+}

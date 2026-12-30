@@ -1,6 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from pydantic import validator
 from typing import List, Optional
+from typing import Literal
+import math
 from urllib.parse import urlparse
 
 
@@ -59,10 +61,15 @@ class PredictionRequest(GitHubRepoRequest):
         if value is None:
             return value
 
-        if value < 0.05 or value > 0.95:
-            raise ValueError("Prediction threshold must be between 0.05 and 0.95.")
+        if not math.isfinite(value) or value < 0.01 or value > 0.99:
+            raise ValueError("Prediction threshold must be finite and between 0.01 and 0.99.")
 
         return value
+
+
+class QualityReviewRequest(BaseModel):
+    history_id: str = Field(min_length=1, max_length=64)
+    mode: Literal["mock", "groq", "local"] = "mock"
 
 
 class CommitListRequest(GitHubRepoRequest):
@@ -102,10 +109,16 @@ class FeedbackRequest(BaseModel):
         return cleaned_value
 
 class PredictionResultForExport(BaseModel):
+    risk_rank: Optional[int] = None
+    is_top_five: Optional[bool] = None
+    shap_explanation: Optional[dict] = None
+    model_id: Optional[str] = None
+    prediction_threshold: Optional[float] = None
+    feature_extraction: Optional[dict] = None
     file_path: str
     language: Optional[str] = ""
     prediction_label: str
-    defect_risk_probability: float
+    defect_risk_probability: float = Field(ge=0, le=1, allow_inf_nan=False)
     risk_level: str
     recommendation: str
     file_change_count: Optional[int] = 0
@@ -122,6 +135,10 @@ class PredictionResultForExport(BaseModel):
 
 
 class ExportReportRequest(GitHubRepoRequest):
+    model_metadata: Optional[dict] = None
+    prediction_coverage: Optional[dict] = None
+    ranking: Optional[dict] = None
+    scan_coverage: Optional[dict] = None
     commit_sha: str
     prediction_threshold: Optional[float] = None
     total_files_scanned: int

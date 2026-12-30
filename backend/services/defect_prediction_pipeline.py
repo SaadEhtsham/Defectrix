@@ -4,19 +4,35 @@ from services.process_metric_service import ProcessMetricService
 from services.prediction_service import PredictionService
 from services.explanation_service import ExplanationService
 from services.report_service import ReportService
+from config import settings
+
+
+class PredictionResults(list):
+    """Keep the existing list return type while carrying per-run scan coverage."""
+    def __init__(self, results, scan_coverage, metadata=None):
+        super().__init__(results)
+        self.scan_coverage = scan_coverage
+        self.metadata = metadata or {}
 
 
 class DefectPredictionPipeline:
-    def __init__(self):
+    def __init__(self, model_mode=None):
         self.github_service = GitHubService()
         self.metric_service = MetricExtractionService()
         self.process_metric_service = ProcessMetricService()
-        self.prediction_service = PredictionService()
-        self.explanation_service = ExplanationService(
-            self.prediction_service.model,
-            self.prediction_service.feature_names,
-            self.prediction_service.feature_transform_stats
-        )
+        mode = model_mode or settings.prediction_model_mode
+        if mode == "versioned":
+            from services.versioned_prediction_service import VersionedPredictionService
+            from services.versioned_explanation_service import VersionedExplanationService
+            self.prediction_service = VersionedPredictionService()
+            self.explanation_service = VersionedExplanationService(self.prediction_service)
+            self.metric_service = MetricExtractionService(include_legacy=False)
+        elif mode == "legacy":
+            self.prediction_service = PredictionService()
+            self.explanation_service = ExplanationService(self.prediction_service.model,
+                self.prediction_service.feature_names, self.prediction_service.feature_transform_stats)
+        else:
+            raise ValueError("Unknown prediction model mode")
         self.report_service = ReportService()
 
     def run(
@@ -53,6 +69,7 @@ class DefectPredictionPipeline:
             metrics_df = self.metric_service.extract_from_project(
                 repo_path
             )
+            scan_coverage = metrics_df.attrs.get("scan_coverage", {})
 
             if metrics_df.empty:
                 self._report_progress(
@@ -61,7 +78,7 @@ class DefectPredictionPipeline:
                     100,
                     "No supported source files were found"
                 )
-                return []
+                return PredictionResults([], scan_coverage, self._metadata())
 
             self._report_progress(
                 progress_callback,
@@ -108,7 +125,8 @@ class DefectPredictionPipeline:
                 100,
                 "Prediction completed"
             )
-            return final_result
+            return PredictionResults(final_result, scan_coverage,
+                self._metadata(prediction_df.attrs.get("prediction_coverage", {})))
 
         finally:
             if repo_path:
@@ -123,3 +141,7 @@ class DefectPredictionPipeline:
     ):
         if progress_callback:
             progress_callback(stage, percent, message)
+
+    def _metadata(self, coverage=None):
+        metadata = getattr(self.prediction_service, "metadata", None)
+        return {"model_metadata": metadata, "prediction_coverage": coverage or {}} if metadata else {}

@@ -1,4 +1,6 @@
-﻿import { useEffect, useState } from "react";
+import Icon from "../components/Icon";
+import { isHistoryDeleteEnabled } from "../utils/historySettings";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   deletePredictionHistoryItem,
@@ -9,7 +11,7 @@ import {
 import type { PredictionHistorySummary } from "../types/prediction";
 
 const formatPercent = (value: number) => `${(value * 100).toFixed(1)}%`;
-export const isHistoryDeleteEnabled = () => import.meta.env.VITE_ENABLE_HISTORY_DELETE !== "false";
+
 
 const getRepoName = (repoUrl: string) => {
   const cleanUrl = repoUrl.replace(/\.git$/, "");
@@ -45,7 +47,15 @@ function PredictionHistoryPage() {
   };
 
   useEffect(() => {
-    loadHistory();
+    let active = true;
+    fetchPredictionHistory().then((response) => {
+      if (active) setHistoryItems(response.history);
+    }).catch((error: unknown) => {
+      if (active) setErrorMessage(getApiErrorMessage(error, "Could not load local prediction history."));
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   const handleOpenHistory = async (historyId: string) => {
@@ -92,10 +102,10 @@ function PredictionHistoryPage() {
       <section className="history-header">
         <div>
           <h1>Prediction History</h1>
-          <p>View everyone's predictions here!</p>
+
         </div>
         <button className="secondary-button" onClick={loadHistory} disabled={loading}>
-          {loading ? "Refreshing..." : "Refresh"}
+          <Icon name="refresh" size={15} />{loading ? "Refreshing..." : "Refresh"}
         </button>
       </section>
 
@@ -103,7 +113,7 @@ function PredictionHistoryPage() {
 
       {loading && (
         <div className="history-card">
-          <p className="history-muted">Loading prediction history (may take 1 minute)...</p>
+          <p className="history-muted">Loading saved predictions...</p>
         </div>
       )}
 
@@ -123,7 +133,7 @@ function PredictionHistoryPage() {
               <div className="history-card-main">
                 <div>
                   <h2>{getRepoName(item.repo_url)}</h2>
-                  <p className="history-muted">{item.repo_url}</p>
+
                 </div>
 
                 <div className="history-meta-grid">
@@ -162,7 +172,7 @@ function PredictionHistoryPage() {
                 </span>
                 <span className="history-risk low">Low {item.low_risk_count}</span>
                 <span className="history-risk defective">
-                  Defective {item.defective_count}
+                  Above threshold {item.defective_count}
                 </span>
               </div>
 
@@ -172,7 +182,7 @@ function PredictionHistoryPage() {
                   onClick={() => handleOpenHistory(item.id)}
                   disabled={openingId === item.id || deletingId === item.id}
                 >
-                  {openingId === item.id ? "Opening..." : "Open Result"}
+                  <Icon name="arrow" size={15} />{openingId === item.id ? "Opening..." : "Open Result"}
                 </button>
                 {isHistoryDeleteEnabled() && (
                   <button

@@ -34,21 +34,21 @@ const thresholdOptions: Array<{
 }> = [
   {
     mode: "balanced",
-    label: "Balanced",
+    label: "Model default",
     value: null,
     description: "Use trained model threshold",
   },
   {
     mode: "aggressive",
-    label: "Aggressive",
+    label: "Cutoff 0.35",
     value: 0.35,
-    description: "Flag more files",
+    description: "Lower than the 0.65 preset",
   },
   {
     mode: "conservative",
-    label: "Conservative",
+    label: "Cutoff 0.65",
     value: 0.65,
-    description: "Flag fewer files",
+    description: "Higher than the 0.35 preset",
   },
   {
     mode: "custom",
@@ -187,11 +187,11 @@ function RepositoryInputPage() {
       const parsedThreshold = Number(customThreshold);
 
       if (
-        Number.isNaN(parsedThreshold) ||
-        parsedThreshold < 0.05 ||
-        parsedThreshold > 0.95
+        !Number.isFinite(parsedThreshold) ||
+        parsedThreshold < 0.01 ||
+        parsedThreshold > 0.99
       ) {
-        setErrorMessage("Custom threshold must be between 0.05 and 0.95.");
+        setErrorMessage("Custom threshold must be between 0.01 and 0.99.");
         return undefined;
       }
 
@@ -445,13 +445,13 @@ function RepositoryInputPage() {
   };
 
   return (
-    <div className="page">
+    <div className="page scan-page">
+      <header className="page-heading"><div><h1>Scan a repository</h1></div></header>
       <div className="form-card">
-        <h1>Repository Input</h1>
+        <h2>Repository</h2>
 
         <p className="page-description">
-          Enter a GitHub repository URL, select a branch or tag, then load and
-          select a commit for defect prediction.
+          Choose a repository and commit to analyze.
         </p>
 
         <div
@@ -465,21 +465,21 @@ function RepositoryInputPage() {
             <div className="clone-mode-heading">
               <strong>
                 {usePersonalAccessToken
-                  ? "Hosted Token Cloning"
-                  : "Local Cache Repository Input"}
+                  ? "Request-only clone"
+                  : "Reusable local cache"}
               </strong>
               <span>
-                {usePersonalAccessToken ? "Temporary server clone" : "Reusable cache"}
+                {usePersonalAccessToken ? "Temporary clone" : "Reusable cache"}
               </span>
             </div>
 
             <p>
               {usePersonalAccessToken
-                ? "The application sends the repository URL to the hosted server. The server creates a temporary clone to read the selected commit and generate the prediction results."
+                ? "The backend creates a temporary clone to measure the selected commit. Your token is used for this request only."
                 : "Use this when you want a reusable repository mirror stored in your local machine for faster repeated repository operations."}
             </p>
 
-            <div className="clone-storage-list">
+            <details className="technical-details"><summary>Storage and cleanup details</summary><div className="clone-storage-list">
               {!usePersonalAccessToken && (
                 <div>
                   <span>Stored in your local machine</span>
@@ -487,8 +487,8 @@ function RepositoryInputPage() {
                 </div>
               )}
               <div>
-                <span>Server work area</span>
-                <code>Temporary folder on the hosted server</code>
+                <span>Backend work area</span>
+                <code>Temporary folder on the backend machine</code>
               </div>
               <div>
                 <span>Cleanup behavior</span>
@@ -498,7 +498,7 @@ function RepositoryInputPage() {
                     : "Worktree cleaned after prediction"}
                 </code>
               </div>
-            </div>
+            </div></details>
           </div>
 
           {ENABLE_LOCAL_CACHE_MODE && (
@@ -532,7 +532,7 @@ function RepositoryInputPage() {
         </div>
 
         <div className="field-label-row">
-          <label>GitHub Repository URL</label>
+          <label htmlFor="repository-url">GitHub Repository URL</label>
           <button
             type="button"
             className="field-help-button"
@@ -543,7 +543,8 @@ function RepositoryInputPage() {
           </button>
         </div>
         <input
-          type="text"
+          id="repository-url"
+          type="url"
           value={repoUrl}
           onChange={(e) => {
             setRepoUrl(e.target.value);
@@ -558,14 +559,13 @@ function RepositoryInputPage() {
           placeholder="https://github.com/apache/commons-lang.git"
         />
         <p className="input-hint">
-          Use a public GitHub repository URL, for example
-          https://github.com/owner/repository.
+          Public GitHub repositories only.
         </p>
 
         {usePersonalAccessToken && (
           <>
             <div className="field-label-row">
-              <label>GitHub Personal Access Token</label>
+              <label htmlFor="github-token">GitHub Personal Access Token</label>
               <button
                   type="button"
                   className="field-help-button"
@@ -576,6 +576,7 @@ function RepositoryInputPage() {
                 </button>
             </div>
             <input
+              id="github-token"
               type="password"
               value={githubToken}
               onChange={(event) => {
@@ -588,7 +589,7 @@ function RepositoryInputPage() {
               autoComplete="off"
             />
             <p className="input-hint">
-              A GitHub Personal Access Token helps the hosted server request repository data from GitHub more reliably. The token is used only during the current request and is not saved in prediction history.
+              Optional for public repositories. Used for this request only.
             </p>
           </>
         )}
@@ -611,9 +612,10 @@ function RepositoryInputPage() {
           </button>
         </div>
 
-        <label>Selected Branch / Tag</label>
+        <label htmlFor="selected-ref">Selected Branch / Tag</label>
         <input
           type="text"
+          id="selected-ref"
           value={
             selectedGitRef
               ? `${selectedGitRefType}: ${selectedGitRef}`
@@ -637,7 +639,7 @@ function RepositoryInputPage() {
         </button>
 
         <div className="field-label-row">
-          <label>Selected Commit SHA</label>
+          <label htmlFor="commit-sha">Selected Commit SHA</label>
           <span className="help-tooltip">
             <button type="button" aria-label="Commit SHA guide">
               ?
@@ -652,13 +654,13 @@ function RepositoryInputPage() {
         </div>
         <input
           type="text"
+          id="commit-sha"
           value={commitSha}
           onChange={(e) => setCommitSha(e.target.value)}
           placeholder="Select from commit panel or paste commit SHA from GitHub"
         />
         <p className="input-hint">
-          Or copy from GitHub and paste a commit SHA manually. A full 40-character
-          SHA is recommended for the most accurate checkout.
+          Select a commit or paste its full SHA.
         </p>
 
         <div className="field-label-row">
@@ -701,8 +703,8 @@ function RepositoryInputPage() {
           <div className="threshold-custom-row">
             <input
               type="number"
-              min="0.05"
-              max="0.95"
+              min="0.01"
+              max="0.99"
               step="0.01"
               value={customThreshold}
               onChange={(event) => {
@@ -740,7 +742,7 @@ function RepositoryInputPage() {
               ></div>
             </div>
             <p className="progress-estimate">
-              Estimated time: {formatEstimatedTime(predictionProgress.percent)}. This public demo scans up to {MAX_SOURCE_FILES_PER_RUN} supported source files per prediction.
+              Estimated time: {formatEstimatedTime(predictionProgress.percent)}. Each run scans up to {MAX_SOURCE_FILES_PER_RUN} supported source files per prediction.
             </p>
             <button
               type="button"

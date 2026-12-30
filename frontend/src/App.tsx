@@ -12,6 +12,7 @@ function App() {
     <BrowserRouter>
       <Navbar />
 
+      <main id="main-content" className="app-main">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/repository-input" element={<RepositoryInputPage />} />
@@ -20,6 +21,7 @@ function App() {
         <Route path="/prediction-history" element={<PredictionHistoryPage />} />
         <Route path="/feedback" element={<FeedbackPage />} />
       </Routes>
+      </main>
     </BrowserRouter>
   );
 }

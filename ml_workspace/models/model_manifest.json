@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "baseline_id": "upstream-c2d3b1a-phase1",
+  "source_repository": "https://github.com/Penkei/SDP-for-GitHub",
+  "source_commit": "c2d3b1aa4edfdf83dd47b50e335e31fdd436e68d",
+  "status": "inherited baseline; not retrained or statistically revalidated",
+  "model_type": "xgboost.sklearn.XGBClassifier",
+  "embedded_xgboost_version": "3.2.0",
+  "original_training_environment": "not recorded upstream; do not infer it from the local test environment",
+  "selected_features": [
+    "nosi",
+    "dit",
+    "cbo",
+    "rfc",
+    "loc",
+    "comparisonsQty",
+    "returnQty",
+    "wmc",
+    "lcom",
+    "totalMethods",
+    "file_change_count",
+    "file_bug_fix_count",
+    "recent_file_change_count",
+    "days_since_last_change",
+    "last_change_lines_added",
+    "last_change_lines_deleted",
+    "last_change_churn",
+    "last_change_file_count",
+    "author_file_change_count"
+  ],
+  "prediction_threshold": 0.34,
+  "dataset": {
+    "rows": 2797,
+    "columns": 30,
+    "repositories": 9,
+    "labels": {
+      "0": 1225,
+      "1": 1572
+    },
+    "label_method": "bug/non-bug commit-message keywords; positive source is fix parent, negative source is commit itself"
+  },
+  "limitations": [
+    "Random row split overlaps repositories, commits and files.",
+    "Winning model was selected by test F1.",
+    "Nine repository/source-commit/file identities carry conflicting labels.",
+    "Static metrics are regex approximations; history depth differs between collection modes.",
+    "Scores are not verified calibrated defect probabilities."
+  ],
+  "files": {
+    "ml_workspace/data/github_defect_dataset.csv": {
+      "sha256": "d7ecb5a7b684f974dbbc52ddcec887644534a74765541637d1793454b740a70c",
+      "bytes": 2840175
+    },
+    "ml_workspace/models/github_defect_prediction_model.pkl": {
+      "sha256": "3f3703145cfac8d409255e5ad8e79761bb4172a539d1d75fe835e0bc7397e0e4",
+      "bytes": 767525
+    },
+    "ml_workspace/models/github_model_features.pkl": {
+      "sha256": "e2d301841a51ba7ad73cf7b5928745fdc65e6d7e63c37caaaf8f3b596da6e177",
+      "bytes": 323
+    },
+    "ml_workspace/models/github_prediction_threshold.pkl": {
+      "sha256": "042a86d6ce86ad76653fa03942d3f75bae6cc8f4ef8df91c25c626749164677c",
+      "bytes": 21
+    },
+    "ml_workspace/models/github_feature_transform_stats.pkl": {
+      "sha256": "0ef0a5631a62014953dffd2d26775398437f5b60f0ae3a42b674a6bbd6e35940",
+      "bytes": 506
+    },
+    "ml_workspace/results/github_training_metadata.json": {
+      "sha256": "63ca9fc76260e5705cbe2605ae49f76ab6ded9ddf277535b59c8a48f057db0c6",
+      "bytes": 3264
+    },
+    "ml_workspace/results/github_model_comparison.csv": {
+      "sha256": "4e4ab726bdac8a5d8a165f177ae497e7f272e3ae289dc261bdaff6f8c035f381",
+      "bytes": 877
+    },
+    "ml_workspace/results/github_classification_report.txt": {
+      "sha256": "2cc32e0d8ea2944027195a06ac88b506a7b3d14553641646fcf1636a7daf56df",
+      "bytes": 334
+    },
+    "ml_workspace/results/github_confusion_matrix.csv": {
+      "sha256": "cd90bdb79eae78c96a01a7419c9119efc414ee6029911883f9dbf6c5ec787196",
+      "bytes": 100
+    }
+  }
+}

@@ -6,7 +6,7 @@ import type {
 import {
   buildPdfReportHtml,
   filterPredictionResults,
-} from "./PredictionResultPage";
+} from "../utils/predictionReport";
 
 const results: PredictionResult[] = [
   {

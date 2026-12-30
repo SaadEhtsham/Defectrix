@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchFeedback, getApiErrorMessage, submitFeedback } from "../services/api";
 import type { FeedbackEntry } from "../types/prediction";
 
@@ -32,7 +32,7 @@ function FeedbackPage() {
       setFeedbackItems(response.feedback);
     } catch (error) {
       setErrorMessage(
-        getApiErrorMessage(error, "Feedback could not be loaded from the backend. This may happen because the application runs on Render's free plan. Please wait approximately 1 minute and try again.")
+        getApiErrorMessage(error, "Feedback could not be loaded. Start the local backend and try again.")
       );
     } finally {
       setLoading(false);
@@ -40,7 +40,15 @@ function FeedbackPage() {
   };
 
   useEffect(() => {
-    loadFeedback();
+    let active = true;
+    fetchFeedback().then((response) => {
+      if (active) setFeedbackItems(response.feedback);
+    }).catch((error: unknown) => {
+      if (active) setErrorMessage(getApiErrorMessage(error, "Could not load local feedback."));
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
   const handleSubmit = async () => {
@@ -71,7 +79,7 @@ function FeedbackPage() {
       setSuccessMessage("Thank you. Your feedback is now visible on this page.");
     } catch (error) {
       setErrorMessage(
-        getApiErrorMessage(error, "Feedback could not be submitted. This may happen because the application runs on Render's free plan. Please wait approximately 1 minute and try again.")
+        getApiErrorMessage(error, "Feedback could not be submitted. Check the local backend and try again.")
       );
     } finally {
       setSubmitting(false);
@@ -81,11 +89,10 @@ function FeedbackPage() {
   return (
     <div className="page feedback-page">
       <section className="feedback-hero">
-        <span>Public Feedback</span>
-        <h1>Share feedback about SDP for GitHub</h1>
+
+        <h1>Feedback</h1>
         <p>
-          This page helps collect real user feedback for the project. Submitted
-          feedback is public and can be viewed by anyone who opens this page.
+          Feedback is visible to everyone using this app.
         </p>
       </section>
 
@@ -93,8 +100,7 @@ function FeedbackPage() {
         <div className="feedback-form-card">
           <h2>Leave Feedback</h2>
           <p className="feedback-note">
-            Please do not include passwords, GitHub tokens, private repository
-            details, or other sensitive information.
+            Do not include tokens or private information.
           </p>
 
           <label htmlFor="feedback-name">Name</label>
@@ -116,12 +122,14 @@ function FeedbackPage() {
             ))}
           </select>
 
-          <label>Rating</label>
-          <div className="rating-row" aria-label="Feedback rating">
+          <span id="rating-label" className="rating-label">Rating</span>
+          <div className="rating-row" role="group" aria-labelledby="rating-label">
             {[1, 2, 3, 4, 5].map((value) => (
               <button
                 key={value}
                 type="button"
+                aria-pressed={rating === value}
+                aria-label={`Rate ${value} out of 5`}
                 className={rating === value ? "active" : ""}
                 onClick={() => setRating(value)}
               >
@@ -168,7 +176,7 @@ function FeedbackPage() {
           </div>
 
           {loading ? (
-            <div className="empty-feedback">Loading feedback... This may take approximately 1 minute when the Render free-plan server is waking up.</div>
+            <div className="empty-feedback">Loading saved feedback...</div>
           ) : feedbackItems.length === 0 ? (
             <div className="empty-feedback">
               No feedback has been submitted yet.

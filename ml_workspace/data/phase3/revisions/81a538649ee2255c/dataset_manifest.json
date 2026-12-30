@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "label_schema_version": "snapshot-future-fix-v3",
+  "feature_schema_version": "source-v2",
+  "target": "file participation in a reviewed bug-fix commit within the next fixed observation window; not proof of a latent defect",
+  "negative_meaning": "no observed qualifying fix during a completely observed window; not guaranteed defect-free",
+  "model_feature_columns": [
+    "nosi",
+    "dit",
+    "cbo",
+    "rfc",
+    "loc",
+    "comparisonsQty",
+    "returnQty",
+    "wmc",
+    "lcom",
+    "totalMethods",
+    "loopQty",
+    "assignmentsQty",
+    "maxNestedBlocks",
+    "cyclomatic_complexity",
+    "max_function_complexity",
+    "file_change_count",
+    "file_bug_fix_count",
+    "recent_file_change_count",
+    "days_since_last_change",
+    "last_change_lines_added",
+    "last_change_lines_deleted",
+    "last_change_churn",
+    "last_change_file_count",
+    "author_file_change_count",
+    "recent_change_frequency"
+  ],
+  "excluded_from_model": "all identifiers, dates, outcome/evidence/review fields and labels",
+  "rows": 1495,
+  "label_counts": {
+    "0": 1331,
+    "1": 0,
+    "unknown": 164
+  },
+  "training_eligible_rows": 1294,
+  "eligible_label_counts": {
+    "0": 1294,
+    "1": 0
+  },
+  "unknown_reasons": {
+    "unreviewed_future_fix_candidate": 164
+  },
+  "repositories": [
+    {
+      "repo_url": "https://github.com/psf/requests",
+      "collection_head_sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+      "observation_tip_sha": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+      "observed_through": "2026-12-28T18:52:25+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 2675,
+      "snapshots": [
+        {
+          "source_commit_used": "72eccc8dd8b7c272e520f22b0256386c80864e94",
+          "snapshot_at": "2023-12-23T18:33:48+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 35,
+          "sampled_files": 35,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "8dd3b26bf59808de24fd654699f592abf6de581e",
+          "snapshot_at": "2024-03-18T21:38:16+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 36,
+          "sampled_files": 36,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "0e322af87745eff34caffe4df68456ebc20d9068",
+          "snapshot_at": "2024-05-29T15:36:10+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 36,
+          "sampled_files": 36,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "7335bbf480adc8e6aa88feb2022797a549a00aa3",
+          "snapshot_at": "2024-09-30T17:32:21+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 36,
+          "sampled_files": 36,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/pallets/itsdangerous",
+      "collection_head_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "observation_tip_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "observed_through": "2025-06-14T20:35:42+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 369,
+      "snapshots": [
+        {
+          "source_commit_used": "7c6286ed2125c87662eeb102b32fb3d68611a5d6",
+          "snapshot_at": "2023-09-06T16:00:46+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 15,
+          "sampled_files": 15,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "43e3ac27aa5495b087f61bfc9a54db2ac3b7f974",
+          "snapshot_at": "2024-06-03T22:25:39+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 15,
+          "sampled_files": 15,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "7f245362a2607893747bf45303e7c241ed1589d5",
+          "snapshot_at": "2024-09-01T16:04:13+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 15,
+          "sampled_files": 15,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/stleary/JSON-java",
+      "collection_head_sha": "d0b91934e9d86c64c08c287526676970aa9eed7b",
+      "observation_tip_sha": "d0b91934e9d86c64c08c287526676970aa9eed7b",
+      "observed_through": "2026-12-28T13:57:47+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 427,
+      "snapshots": [
+        {
+          "source_commit_used": "d7819a4fa208cef3189ff48cc8019f1cc945c2e8",
+          "snapshot_at": "2023-12-27T11:28:17+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 71,
+          "sampled_files": 71,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "87406e4db192a54b968eacf185174337fcec333d",
+          "snapshot_at": "2024-03-30T14:42:27+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 70,
+          "sampled_files": 70,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "14f71274f79ac50afb316845539f4195facc33ee",
+          "snapshot_at": "2024-05-21T01:18:49+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 70,
+          "sampled_files": 70,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/google/gson",
+      "collection_head_sha": "e44a74aa314719656369f5f6773fe0d358f8a8cd",
+      "observation_tip_sha": "e44a74aa314719656369f5f6773fe0d358f8a8cd",
+      "observed_through": "2026-12-15T14:48:42+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 2098,
+      "snapshots": [
+        {
+          "source_commit_used": "d7d8cbd44df382e33ea65df8f98ef338bc58304c",
+          "snapshot_at": "2023-12-25T16:41:27+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 249,
+          "sampled_files": 100,
+          "omitted_by_sampling": 149
+        },
+        {
+          "source_commit_used": "20eea1e0f3b22c4a9fedad6852aa8301939b8c75",
+          "snapshot_at": "2024-03-27T21:10:33+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 249,
+          "sampled_files": 100,
+          "omitted_by_sampling": 149
+        },
+        {
+          "source_commit_used": "e8cdabf296cd4c2c1550ed76cf27a1a8e0c4ec59",
+          "snapshot_at": "2024-06-27T17:26:30+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 256,
+          "sampled_files": 100,
+          "omitted_by_sampling": 156
+        },
+        {
+          "source_commit_used": "0eb681b1a3ed8e2241f926446abc9b62c5986bbf",
+          "snapshot_at": "2024-09-24T00:35:04+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 258,
+          "sampled_files": 100,
+          "omitted_by_sampling": 158
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/fmtlib/fmt",
+      "collection_head_sha": "9c5558403cd34cd812b3add6416bd9faec6f6fb6",
+      "observation_tip_sha": "9c5558403cd34cd812b3add6416bd9faec6f6fb6",
+      "observed_through": "2026-12-28T22:40:46+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 7430,
+      "snapshots": [
+        {
+          "source_commit_used": "138a64bfb1fee43f3d758e8e88c10c6b80d35235",
+          "snapshot_at": "2023-12-31T23:06:17+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 75,
+          "sampled_files": 75,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "f5ec5ada2bcb2c64306f3d8c25dd919dbbe4692e",
+          "snapshot_at": "2024-03-30T22:54:39+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 76,
+          "sampled_files": 76,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "686339f7c12967975af0381eec7ca1a90af6bfcc",
+          "snapshot_at": "2024-06-30T17:29:50+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 72,
+          "sampled_files": 72,
+          "omitted_by_sampling": 0
+        },
+        {
+          "source_commit_used": "c95722ad629092b7c5e8bcc4ce4019c413f53711",
+          "snapshot_at": "2024-09-30T01:17:44+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 73,
+          "sampled_files": 73,
+          "omitted_by_sampling": 0
+        }
+      ]
+    },
+    {
+      "repo_url": "https://github.com/gabime/spdlog",
+      "collection_head_sha": "c8143c8df9ba3c3034be0e8f7b0a48409d1914d1",
+      "observation_tip_sha": "c8143c8df9ba3c3034be0e8f7b0a48409d1914d1",
+      "observed_through": "2026-12-12T18:14:21+00:00",
+      "as_of": "2026-12-29T00:00:00+00:00",
+      "is_shallow": false,
+      "first_parent_commits": 3003,
+      "snapshots": [
+        {
+          "source_commit_used": "c1569a3d293a6b511ecb9c18b2298826c9578d9f",
+          "snapshot_at": "2023-12-22T16:15:50+00:00",
+          "requested_at": "2024-01-01T00:00:00+00:00",
+          "eligible_files": 145,
+          "sampled_files": 100,
+          "omitted_by_sampling": 45
+        },
+        {
+          "source_commit_used": "8fed530bdffbe69304a330be2096c65793b722c2",
+          "snapshot_at": "2024-03-29T19:11:09+00:00",
+          "requested_at": "2024-04-01T00:00:00+00:00",
+          "eligible_files": 146,
+          "sampled_files": 100,
+          "omitted_by_sampling": 46
+        },
+        {
+          "source_commit_used": "c3aed4b68373955e1cc94307683d44dca1515d2b",
+          "snapshot_at": "2024-05-21T21:20:17+00:00",
+          "requested_at": "2024-07-01T00:00:00+00:00",
+          "eligible_files": 146,
+          "sampled_files": 100,
+          "omitted_by_sampling": 46
+        },
+        {
+          "source_commit_used": "e593f6695c6065e6b345fe2862f04a519ed484e0",
+          "snapshot_at": "2024-09-23T12:39:32+00:00",
+          "requested_at": "2024-10-01T00:00:00+00:00",
+          "eligible_files": 146,
+          "sampled_files": 100,
+          "omitted_by_sampling": 46
+        }
+      ]
+    }
+  ],
+  "review_counts": {},
+  "reviewer_kinds": [],
+  "packages": {
+    "pandas": "2.3.3",
+    "GitPython": "3.2.1",
+    "lizard": "1.26.2"
+  },
+  "labeling_code_sha256": {
+    "ml_workspace/scripts/snapshot_dataset.py": "363b47bfdb91ca124aaae0b1d619d04e891ad43bf9404825203e333a9ca0e2a5",
+    "ml_workspace/scripts/labeling.py": "9f3f3d98abc9be0b0eca7e41266dffbed3508e7e85defa44566790bca4cb7bdc",
+    "shared/feature_extraction.py": "b5ee3e72ac9b90c1fffc6793434c7efcd47cfc1b691e8c27d69c7b2ef33786c6",
+    "shared/process_metrics.py": "166b66f63244ecddad301222b6687418512a848fbc350509e142315a2ed14be2",
+    "shared/source_paths.py": "61c8f93b8527f3777db375de40e5ac7ca74f4afac2794ed4e656931c4c22d282"
+  },
+  "files": {
+    "dataset.csv": {
+      "sha256": "631341d2f5b29d4f83d57868d3898aef0baf8406af1ff8a33a9e1d1fd1b97ee6",
+      "bytes": 1603629
+    },
+    "feature_rows.jsonl": {
+      "sha256": "523fab8e7afc5051ab8e3767b7bf5f2949e3d216cea8776c4026b4de218cd718",
+      "bytes": 2819334
+    },
+    "events.jsonl": {
+      "sha256": "929fcd5f91994ec5cdcb1ab36a5839ce45e98878f557cff1196ac6d6a7a138b1",
+      "bytes": 917877
+    },
+    "label_reviews.json": {
+      "sha256": "32f35d6e59e7926e00c4df27007538548acddc5ca7e958ae14cddedbdf9d6f2f",
+      "bytes": 47
+    },
+    "collection_manifest.json": {
+      "sha256": "ad547c597899c8d5557260b67b29a408d9cbe8d9b731d51a21ae8e445f6912c2",
+      "bytes": 60664
+    }
+  }
+}

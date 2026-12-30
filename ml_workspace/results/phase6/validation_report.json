@@ -1,0 +1,32 @@
+{
+  "verified_on": "2026-12-30",
+  "backend_tests": {
+    "total": 109,
+    "passed": 108,
+    "skipped": 1,
+    "skip_reason": "Windows symlink permission"
+  },
+  "frontend_tests": {
+    "total": 28,
+    "passed": 28
+  },
+  "frontend_build": "passed",
+  "targeted_lint": "passed",
+  "expanded_git_api_review_smoke": "passed",
+  "baseline_and_pip_check": "passed",
+  "phase4_artifact_hashes": "unchanged",
+  "phase5_background_hash": "unchanged",
+  "new_dependencies": [],
+  "live_llm_requests_made": 0,
+  "credentials_configured_by_agent": false,
+  "groq_validation": "mock HTTP transport only; live account/model unverified",
+  "code_sha256": {
+    "backend/services/review_tools.py": "f0d11e50497f887ad01ab569b7ba89df0282e8f72ebaee20ea224766dbb6993d",
+    "backend/services/review_llm.py": "05dc88aadf096bb4de0d6e4badba8d03c8ec215830752de4273f68b3b241881f",
+    "backend/services/quality_review_service.py": "3473bbec2535b549527ec3f6ca35bce54240790048e040b186a00e74406d421c",
+    "backend/tests/test_quality_review.py": "6b327fb6b74e47e36fbe34753959c6fb17c5a6fd7825e8aab2edacc4d577ffac",
+    "frontend/src/components/QualityReviewPanel.tsx": "05006f743d91ce9ae03597cb9a6298bd2f5c69575669c17ee5106238f900ab71",
+    "frontend/src/components/QualityReviewPanel.test.tsx": "f4ae2280c9f1aebb55258378717cb532715b348bc20c364ef26bc7316694755d",
+    "scripts/review_local.py": "cd26e3f4b4d4e90f23a89e498fee0a17b8eb1a70485123c5164ed4b19643bff6"
+  }
+}

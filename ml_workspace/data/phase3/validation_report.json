@@ -1,0 +1,73 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "Some reviews are assistant reviews, not human verification; human review remains recommended",
+    "Few eligible positive examples: treat this as a pilot corpus, not strong performance evidence"
+  ],
+  "rows": 1495,
+  "label_counts": {
+    "0": 1343,
+    "1": 12,
+    "unknown": 140
+  },
+  "training_eligible_rows": 1355,
+  "eligible_label_counts": {
+    "0": 1343,
+    "1": 12
+  },
+  "basic_training_prerequisites_met": true,
+  "per_repository": {
+    "https://github.com/fmtlib/fmt": {
+      "rows": 296,
+      "eligible_positive": 2
+    },
+    "https://github.com/gabime/spdlog": {
+      "rows": 400,
+      "eligible_positive": 4
+    },
+    "https://github.com/google/gson": {
+      "rows": 400,
+      "eligible_positive": 1
+    },
+    "https://github.com/pallets/itsdangerous": {
+      "rows": 45,
+      "eligible_positive": 0
+    },
+    "https://github.com/psf/requests": {
+      "rows": 143,
+      "eligible_positive": 3
+    },
+    "https://github.com/stleary/JSON-java": {
+      "rows": 211,
+      "eligible_positive": 2
+    }
+  },
+  "git_replay": {
+    "valid": true,
+    "errors": [],
+    "snapshot_rows_replayed": 18,
+    "sample_ids": [
+      "043a30bc83e883d722c5562d0aefcbe472b623b8a1eecd38bd34651a2dd2b582",
+      "05a2ba447de14530cc8254b7f6117e12761730e062eba688cbc2bb35a4b22df4",
+      "07939d93764f4b8eb79b000fe4a5e4988e7c448234a29e52906363bbdcb4234d",
+      "069f20aec25402c00d8d26bf05891d6118bf56bce03828e06d73442af1cbf86d",
+      "0723517f28bbdc738af98c05946f30549ed1ef80725cba1ec2ebe78bbce81124",
+      "08235260841307cfee5ea32c97756df499315599ec59661114e776a0047390bd",
+      "0002b7fcf168ca83ea0dbc7d5c49d4273c6574371bbf2f2a652488a505651ed7",
+      "0079c18e9dc3ffeaff12838db16efe8503bb859e99294f87de57de8d229be082",
+      "0085b902df267dd641f0290c7a5a78f92b135d697dbfc748a91aa1626189899b",
+      "00a0c699ea9c6d392836e0ece5f01aee4b613db58f2b047b5b4dfc735ee986cc",
+      "00fb37ebcded5c271fea71c15131b6e9cd279e9d727b7b3fdd785592ba1f367f",
+      "01d0c7185fe4e559bf304649df1861041b94d25dccdf988e0a41be96b31c880d",
+      "014b5b7e4d508a74c50ca652071ed34ff84a116037f4d8baa200a4f9526c0622",
+      "02772cf4f7377cd54ddb5a86608b4c596d9a9e6a94ab8fe70cf4a9e5aa265281",
+      "04ae39d981fcc9b0265f1a1c76aace639a44e0fee3927d7060abbebe12fb6c8d",
+      "00a9cba67ee910c4f2d385fa533d2512b6fdb65c36d8c50afa3cc516b2d83c13",
+      "00c1fe6b72eeea5eb2f1ee880848ab5a1dd76b994627608869cb29ff012229b0",
+      "00c606cf6b33b9a3af4867cde5cd6cf93abe52bd2ff3204ffba5212459098978"
+    ],
+    "reviewed_diffs_checked": 32,
+    "network_used": false
+  }
+}

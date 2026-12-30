@@ -73,17 +73,17 @@ function MetricGuide({ isOpen, onClose }: MetricGuideProps) {
 
   return (
     <div className="metric-modal-overlay">
-      <div className="metric-guide-modal">
+      <div className="metric-guide-modal" role="dialog" aria-modal="true" aria-labelledby="metric-guide-title">
         <div className="metric-guide-modal-header">
           <div>
-            <h2>Metric Explanation Guide</h2>
+            <h2 id="metric-guide-title">Metric Explanation Guide</h2>
             <p>
               These metrics explain why a file may have higher or lower defect
               risk.
             </p>
           </div>
 
-          <button className="metric-modal-close" onClick={onClose}>
+          <button className="metric-modal-close" aria-label="Close metric guide" onClick={onClose}>
             ×
           </button>
         </div>

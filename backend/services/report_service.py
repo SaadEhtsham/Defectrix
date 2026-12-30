@@ -1,7 +1,9 @@
 import pandas as pd
-import re
 
 from services.readable_explanation_service import ReadableExplanationService
+from shared.feature_extraction import STATIC_FEATURES
+from shared.process_metrics import PROCESS_FEATURES
+from shared.source_paths import test_file_reason
 
 
 class ReportService:
@@ -12,6 +14,8 @@ class ReportService:
     def generate(self, prediction_df: pd.DataFrame) -> list:
         if prediction_df.empty:
             return []
+        if "model_feature_schema" in prediction_df and prediction_df.model_feature_schema.eq("source-v2").all():
+            return self._generate_versioned(prediction_df)
 
         prediction_df["risk_level"] = prediction_df["defect_risk_probability"].apply(
             self._get_risk_level
@@ -40,6 +44,7 @@ class ReportService:
         prediction_df["test_file_reason"] = prediction_df["file_path"].apply(
             self._get_test_file_reason
         )
+        prediction_df["feature_extraction"] = prediction_df.apply(self._feature_extraction, axis=1)
 
         output_columns = [
             "file_path",
@@ -58,7 +63,8 @@ class ReportService:
             "readable_explanation",
             "confidence_warning",
             "is_potential_test_file",
-            "test_file_reason"
+            "test_file_reason",
+            "feature_extraction"
         ]
 
         for column in output_columns:
@@ -75,6 +81,29 @@ class ReportService:
         ].apply(lambda value: bool(value))
 
         return result_df.to_dict(orient="records")
+
+    def _generate_versioned(self, frame):
+        from shared.risk_ranking import rank_results
+        records = []
+        for _, row in frame.iterrows():
+            score = float(row.defect_risk_probability)
+            risk = self._get_risk_level(score)
+            result = {name: (None if pd.isna(row.get(name)) else int(row[name])) for name in
+                ["file_change_count", "file_bug_fix_count", "recent_file_change_count",
+                 "days_since_last_change", "last_change_churn", "author_file_change_count"]}
+            result.update({"file_path": row.file_path, "language": row.language,
+                "prediction_label": row.prediction_label, "defect_risk_probability": score,
+                "prediction_threshold": float(row.prediction_threshold), "model_id": row.model_id,
+                "risk_level": risk, "recommendation": "Prioritize source review and targeted tests" if row.defect_prediction else "Review as capacity allows; lower score does not establish defect-free code",
+                "top_contributing_metrics": row.top_contributing_metrics,
+                "readable_explanation": row.top_contributing_metrics,
+                "confidence_warning": row.confidence_warning,
+                "shap_explanation": row.shap_explanation,
+                "is_potential_test_file": self._is_potential_test_file(row.file_path),
+                "test_file_reason": self._get_test_file_reason(row.file_path),
+                "feature_extraction": self._feature_extraction(row)})
+            records.append(result)
+        return rank_results(records)
 
     def _get_risk_level(self, probability: float) -> str:
         if probability >= 0.7:
@@ -97,36 +126,21 @@ class ReportService:
         return bool(self._get_test_file_reason(file_path))
 
     def _get_test_file_reason(self, file_path: str) -> str:
-        normalized_path = str(file_path or "").replace("\\", "/").lower()
-        path_parts = [part for part in normalized_path.split("/") if part]
-        file_name = path_parts[-1] if path_parts else normalized_path
+        return test_file_reason(file_path)
 
-        test_directories = {
-            "test",
-            "tests",
-            "__tests__",
-            "spec",
-            "specs",
-            "testing",
+    def _feature_extraction(self, row):
+        if "feature_schema_version" not in row:
+            return {}
+        def value(name):
+            item = row.get(name)
+            return item if pd.notna(item) else None
+        return {
+            "schema_version": row["feature_schema_version"],
+            "model_schema_version": row.get("model_feature_schema", "unknown"),
+            "static_status": row.get("static_status", "unavailable"),
+            "static_error": row.get("static_error", ""),
+            "complexity_method": row.get("complexity_method", "unknown"),
+            "static_metrics": {name: value(name) for name in STATIC_FEATURES},
+            "process_metrics": {name: value(name) for name in [*PROCESS_FEATURES, "recent_change_frequency"]},
+            "history_coverage": row.get("history_coverage", {}),
         }
-
-        for part in path_parts[:-1]:
-            if part in test_directories:
-                return f"Path contains a common test folder: {part}"
-
-        filename_patterns = [
-            (r"(^|[_\-.])test[_\-.]", "Filename contains a test prefix"),
-            (r"[_\-.]test\.", "Filename contains .test pattern"),
-            (r"[_\-.]spec\.", "Filename contains .spec pattern"),
-            (r"test\.(py|js|jsx|ts|tsx|java|cpp|cc|cxx|h|hpp)$", "Filename ends with a test pattern"),
-            (r"spec\.(py|js|jsx|ts|tsx|java|cpp|cc|cxx|h|hpp)$", "Filename ends with a spec pattern"),
-            (r"test(case)?\.(py|cpp|cc|cxx|h|hpp)$", "Filename uses a common test file name"),
-            (r".+test\.(java|cpp|cc|cxx|h|hpp)$", "Filename ends with Test"),
-            (r".+tests\.(py|cpp|cc|cxx|h|hpp)$", "Filename ends with tests"),
-        ]
-
-        for pattern, reason in filename_patterns:
-            if re.search(pattern, file_name):
-                return reason
-
-        return ""

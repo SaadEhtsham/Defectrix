@@ -65,6 +65,12 @@ def build_prediction_response() -> dict:
 
 
 class ApiStorageIntegrationTests(unittest.TestCase):
+    def test_phase4_evaluation_endpoint_keeps_missing_bundle_optional(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(main, "ML_WORKSPACE_DIR", directory):
+            response = TestClient(main.app).get("/model-evaluation/phase4")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"available": False, "application_model_replaced": False})
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.db_path = str(Path(self.temp_dir.name) / "integration.db")
@@ -200,6 +206,11 @@ class PredictionProcessingIntegrationTests(unittest.TestCase):
         for feature_name in prediction_service.feature_names:
             if feature_name not in metrics.columns:
                 metrics[feature_name] = 0
+        # This existing static-only test supplies synthetic history inputs explicitly.
+        # Production v1 compatibility inputs are filled by ProcessMetricService.
+        metrics["legacy_model_features"] = metrics["legacy_model_features"].map(
+            lambda values: {name: values.get(name, 0) for name in prediction_service.feature_names}
+        )
 
         predicted = prediction_service.predict(
             metrics,

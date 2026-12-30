@@ -1,0 +1,272 @@
+{
+  "logistic_regression": [
+    {
+      "parameters": {
+        "C": 0.1
+      },
+      "folds": [
+        {
+          "fitting_repositories": [
+            "https://github.com/google/gson",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/gabime/spdlog",
+          "fitting_rows": 548,
+          "fitting_positive": 3,
+          "heldout_rows": 349,
+          "heldout_positive": 4,
+          "average_precision": 0.24268851303735023
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/google/gson",
+          "fitting_rows": 540,
+          "fitting_positive": 6,
+          "heldout_rows": 357,
+          "heldout_positive": 1,
+          "average_precision": 0.3333333333333333
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/google/gson"
+          ],
+          "heldout_repository": "https://github.com/stleary/JSON-java",
+          "fitting_rows": 706,
+          "fitting_positive": 5,
+          "heldout_rows": 191,
+          "heldout_positive": 2,
+          "average_precision": 0.18055555555555555
+        }
+      ],
+      "mean_repository_average_precision": 0.2521924673087464
+    },
+    {
+      "parameters": {
+        "C": 1.0
+      },
+      "folds": [
+        {
+          "fitting_repositories": [
+            "https://github.com/google/gson",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/gabime/spdlog",
+          "fitting_rows": 548,
+          "fitting_positive": 3,
+          "heldout_rows": 349,
+          "heldout_positive": 4,
+          "average_precision": 0.17970867208672087
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/google/gson",
+          "fitting_rows": 540,
+          "fitting_positive": 6,
+          "heldout_rows": 357,
+          "heldout_positive": 1,
+          "average_precision": 0.125
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/google/gson"
+          ],
+          "heldout_repository": "https://github.com/stleary/JSON-java",
+          "fitting_rows": 706,
+          "fitting_positive": 5,
+          "heldout_rows": 191,
+          "heldout_positive": 2,
+          "average_precision": 0.18055555555555555
+        }
+      ],
+      "mean_repository_average_precision": 0.16175474254742547
+    }
+  ],
+  "random_forest": [
+    {
+      "parameters": {
+        "max_depth": 4
+      },
+      "folds": [
+        {
+          "fitting_repositories": [
+            "https://github.com/google/gson",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/gabime/spdlog",
+          "fitting_rows": 548,
+          "fitting_positive": 3,
+          "heldout_rows": 349,
+          "heldout_positive": 4,
+          "average_precision": 0.16041666666666665
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/google/gson",
+          "fitting_rows": 540,
+          "fitting_positive": 6,
+          "heldout_rows": 357,
+          "heldout_positive": 1,
+          "average_precision": 0.0625
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/google/gson"
+          ],
+          "heldout_repository": "https://github.com/stleary/JSON-java",
+          "fitting_rows": 706,
+          "fitting_positive": 5,
+          "heldout_rows": 191,
+          "heldout_positive": 2,
+          "average_precision": 0.20512820512820512
+        }
+      ],
+      "mean_repository_average_precision": 0.14268162393162392
+    },
+    {
+      "parameters": {
+        "max_depth": 8
+      },
+      "folds": [
+        {
+          "fitting_repositories": [
+            "https://github.com/google/gson",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/gabime/spdlog",
+          "fitting_rows": 548,
+          "fitting_positive": 3,
+          "heldout_rows": 349,
+          "heldout_positive": 4,
+          "average_precision": 0.15950999811356348
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/google/gson",
+          "fitting_rows": 540,
+          "fitting_positive": 6,
+          "heldout_rows": 357,
+          "heldout_positive": 1,
+          "average_precision": 0.0625
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/google/gson"
+          ],
+          "heldout_repository": "https://github.com/stleary/JSON-java",
+          "fitting_rows": 706,
+          "fitting_positive": 5,
+          "heldout_rows": 191,
+          "heldout_positive": 2,
+          "average_precision": 0.2785714285714286
+        }
+      ],
+      "mean_repository_average_precision": 0.16686047556166403
+    }
+  ],
+  "xgboost": [
+    {
+      "parameters": {
+        "max_depth": 2
+      },
+      "folds": [
+        {
+          "fitting_repositories": [
+            "https://github.com/google/gson",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/gabime/spdlog",
+          "fitting_rows": 548,
+          "fitting_positive": 3,
+          "heldout_rows": 349,
+          "heldout_positive": 4,
+          "average_precision": 0.23203199617956066
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/google/gson",
+          "fitting_rows": 540,
+          "fitting_positive": 6,
+          "heldout_rows": 357,
+          "heldout_positive": 1,
+          "average_precision": 0.011494252873563218
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/google/gson"
+          ],
+          "heldout_repository": "https://github.com/stleary/JSON-java",
+          "fitting_rows": 706,
+          "fitting_positive": 5,
+          "heldout_rows": 191,
+          "heldout_positive": 2,
+          "average_precision": 0.1553030303030303
+        }
+      ],
+      "mean_repository_average_precision": 0.13294309311871808
+    },
+    {
+      "parameters": {
+        "max_depth": 3
+      },
+      "folds": [
+        {
+          "fitting_repositories": [
+            "https://github.com/google/gson",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/gabime/spdlog",
+          "fitting_rows": 548,
+          "fitting_positive": 3,
+          "heldout_rows": 349,
+          "heldout_positive": 4,
+          "average_precision": 0.21336004613152992
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/stleary/JSON-java"
+          ],
+          "heldout_repository": "https://github.com/google/gson",
+          "fitting_rows": 540,
+          "fitting_positive": 6,
+          "heldout_rows": 357,
+          "heldout_positive": 1,
+          "average_precision": 0.030303030303030304
+        },
+        {
+          "fitting_repositories": [
+            "https://github.com/gabime/spdlog",
+            "https://github.com/google/gson"
+          ],
+          "heldout_repository": "https://github.com/stleary/JSON-java",
+          "fitting_rows": 706,
+          "fitting_positive": 5,
+          "heldout_rows": 191,
+          "heldout_positive": 2,
+          "average_precision": 0.27702702702702703
+        }
+      ],
+      "mean_repository_average_precision": 0.17356336782052909
+    }
+  ]
+}

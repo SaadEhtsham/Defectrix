@@ -2,13 +2,55 @@
   <img src="frontend/assets/logo.png" alt="SDP for GitHub logo" width="120" />
 </p>
 
-# SDP for GitHub
+# GitHub Code Defect Prediction Using Machine Learning
 
-**SDP for GitHub** is a Software Defect Prediction application for GitHub repositories. It analyzes the files changed in a selected commit and estimates which files may need closer review before release.
+Semester project adapted from [Penkei/SDP-for-GitHub](https://github.com/Penkei/SDP-for-GitHub).
+
+**Local development only. All seven implementation phases are complete.**
+Live Groq verification is optional and still requires your own Free-account key.
+Use the [local setup and verification guide](docs/LOCAL_DEVELOPMENT.md),
+[approved roadmap](docs/ROADMAP.md), [inherited ML contract](docs/ML_PROTOCOL.md),
+[Phase 1 validation record](docs/PHASE1_VALIDATION.md),
+[Phase 2 features and limitations](docs/PHASE2_FEATURES.md),
+[Phase 3 dataset workflow](docs/PHASE3_DATASET.md),
+[Phase 3 validation record](docs/PHASE3_VALIDATION.md),
+[Phase 4 training, results and verification](docs/PHASE4_TRAINING.md),
+[Phase 5 prediction, SHAP and top five](docs/PHASE5_EXPLANATIONS.md), and
+[Phase 6 quality review agent](docs/PHASE6_QUALITY_REVIEW.md),
+[final validation](docs/PHASE7_VALIDATION.md), [semester report](docs/SEMESTER_REPORT.md),
+and [demo/API-key instructions](docs/FINAL_DEMO_AND_API_SETUP.md).
+No paid API or subscription is required. The quality review agent works in mock
+and local modes without a key. Groq free-tier support is opt-in, disabled by default,
+and tested using mocked HTTP only. No live LLM call was made.
+Existing deployment configurations are retained
+unchanged and are outside this project scope.
+
+**SDP for GitHub** is the existing Software Defect Prediction application reused here. The current pipeline scans supported source files at a selected commit, subject to its configured file cap, and estimates which files may need closer review.
 
 The application is built as a Academic Final Year Project demonstration with a React frontend, FastAPI backend, PostgreSQL storage for the live demo, SQLite fallback for local development, GitHub repository inspection, static metric extraction, machine learning prediction, dashboard visualization, report export, prediction history, and public feedback.
 
-## Live Demo
+## Final local handoff
+
+Start the backend with `.\.venv\Scripts\python.exe scripts/run_local.py` and the
+frontend with `npm.cmd run dev` from `frontend/`. Open `http://127.0.0.1:5173`.
+Use the mock review agent first; its ML and SHAP evidence are real.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_local.py
+```
+
+The final checker runs sequentially without live Groq credentials or installing
+packages. It verifies artifacts, Python/tests/data/models/SHAP, frontend lint/tests/build
+and actual localhost HTTP integration. See [final validation](docs/PHASE7_VALIDATION.md)
+for measured results and remaining limits. No reliable defect-accuracy claim is made.
+
+**When to enter the Groq API key:** only after the local/mock demo works and you
+choose to test real LLM recommendations. Keep it in ignored `backend/.env`, enable
+live mode explicitly and restart the backend. See the
+[step-by-step setup](docs/FINAL_DEMO_AND_API_SETUP.md). You do not need a key for
+ML predictions, SHAP, ranking, exports, history or mock/local reviews.
+
+## Original upstream demo (not required for this local project)
 
 Try the application here:
 
@@ -123,95 +165,32 @@ flowchart TD
 
 ## How To Setup Locally
 
-### Prerequisites
+Use the [complete local guide](docs/LOCAL_DEVELOPMENT.md). The tested baseline is
+Windows x64, Python 3.13.2, Node 22.22.3, npm 10.9.8, and Git 2.55.0.windows.5.
+No environment activation, database server, paid API, or Groq key is needed.
 
-Install these tools first.
-
-| Tool | Recommended Version | Download |
-| --- | --- | --- |
-| Python | 3.10 or newer | [python.org/downloads](https://www.python.org/downloads/) |
-| Node.js | 20 LTS or newer | [nodejs.org/download](https://nodejs.org/en/download) |
-| Git | Latest stable | [git-scm.com/downloads](https://git-scm.com/downloads) |
-
-On Windows, enable **Add python.exe to PATH** during Python installation.
-
-### 1. Clone The Repository
-
-```powershell
-git clone <repository-url>
-cd SDP-for-GitHub
-```
-
-If you downloaded the project as a ZIP file, extract it and open a terminal inside the extracted `SDP-for-GitHub` folder.
-
-### 2. Create A Python Virtual Environment
+From the repository root in PowerShell:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements/local.lock.txt
+.\.venv\Scripts\python.exe scripts/check_local_baseline.py
+.\.venv\Scripts\python.exe scripts/test_local.py
+.\.venv\Scripts\python.exe scripts/run_local.py
 ```
 
-If PowerShell blocks activation, run this in the same terminal:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
-
-### 3. Install Backend Dependencies
-
-```powershell
-pip install --upgrade pip
-pip install -r "backend\backend requirements.txt"
-```
-
-### 4. Start The Backend
-
-```powershell
-cd backend
-uvicorn main:app --reload
-```
-
-Backend URL:
-
-```text
-http://127.0.0.1:8000
-```
-
-API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### 5. Install Frontend Dependencies
-
-Open a second terminal from the project root.
+In a second terminal:
 
 ```powershell
 cd frontend
-npm install
+npm.cmd ci --no-audit --no-fund
+npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Create a `.env` file inside the `frontend` folder:
-
-```env
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
-
-### 6. Start The Frontend
-
-```powershell
-npm run dev
-```
-
-Frontend URL:
-
-```text
-http://127.0.0.1:5173
-```
-
-Open the local web app URL in your browser and use the application.
+Open `http://127.0.0.1:5173`. Backend API docs: `http://127.0.0.1:8000/docs`.
+For frontend verification, run `npm.cmd test` and `npm.cmd run build` in `frontend`.
+The legacy deployment notes later in this README describe the upstream project;
+they are not setup steps for this local semester project.
 
 ## How To Use The Application
 
@@ -277,15 +256,22 @@ The live prediction extractor scans supported files and maps metrics into a shar
 
 Potential test files are separated instead of removed because automatic test detection can be wrong. This lets reviewers keep the prediction result while interpreting the file type with more context.
 
-The explanation section uses SHAP-style contribution signals:
+New scans use numerical SHAP with a fixed training-only reference. The expanded
+explanation shows signed contributions, baseline, units and reconstruction checks:
 
 - **Increases score** means the metric pushed the model toward a higher defect risk score.
 - **Lowers score** means the metric pushed the model toward a lower defect risk score.
-- **Confidence note** appears when one metric dominates the explanation.
+- **Model limitation note** distinguishes an uncalibrated score from verified defects.
+- **Top five** ranks successfully predicted files using unrounded scores; limited
+  coverage and unscored files remain visible. History and selected CSV exports keep
+  the same scan ranks and numerical evidence.
 
 ## Machine Learning Setup
 
-The app expects trained model artifacts inside:
+The default app uses the versioned models and pinned SHAP reference in
+`ml_workspace/results/phase4/run-001/` and `ml_workspace/results/phase5/`.
+It loads the validation-selected Logistic Regression model without refitting.
+The inherited compatibility mode retains its original artifacts inside:
 
 ```text
 ml_workspace/models/
@@ -302,91 +288,67 @@ github_feature_transform_stats.pkl
 
 If these files already exist, the application can run without retraining. Retraining is only needed when the dataset changes or when model quality needs improvement.
 
-## Training Workflow
+## Dataset and training workflow
 
-Go to the ML workspace:
+Phase 3 adds a separate versioned dataset under `ml_workspace/data/phase3/`.
+It contains 1,495 file snapshots from six repositories: 1,343 negative outcomes,
+12 reviewed positive outcomes and 140 unknown outcomes. Unknown rows are excluded
+from the prepared `training.csv`. Reviews are assistant source reviews, not human
+verification. A future correction does not prove a defect existed at snapshot time.
+This is a small, highly imbalanced pilot; no new model performance is claimed.
 
-```powershell
-cd ml_workspace
-```
-
-### Build A New Dataset
-
-Edit this file and add repository URLs:
-
-```text
-ml_workspace/data/repositories.txt
-```
-
-Run:
+From the project root, using the existing virtual environment:
 
 ```powershell
-python scripts\build_multi_repo_dataset.py
+.\.venv\Scripts\python.exe ml_workspace/scripts/validate_dataset.py --verify-git
+.\.venv\Scripts\python.exe ml_workspace/scripts/analyze_github_dataset.py
 ```
 
-Suggested inputs for an FYP training run:
+The Git replay uses the ignored local caches already collected on this laptop.
+Artifact-only validation works without those caches: omit `--verify-git`.
+See [the dataset workflow](docs/PHASE3_DATASET.md) for collection into a new
+version directory, pinned reproduction, file-level review, relabeling and append
+commands. Existing bundles are not overwritten by collection or append.
+The original keyword builder is retained under `ml_workspace/scripts/archive/`.
+In-place enrichment now validates provenance instead of changing measured features.
 
-```text
-max commits per repo: 500
-max rows per repo: 800
-```
-
-### Append New Repositories Without Rebuilding
-
-Edit:
-
-```text
-ml_workspace/data/repositories_append.txt
-```
-
-Run:
+Phase 4 has now trained and saved all three requested models in
+`ml_workspace/results/phase4/run-001/`. It excludes 52 bundled/shared-source rows
+without modifying Phase 3, separates repositories, fits preprocessing inside each
+training fold and selects using validation only. Logistic Regression is the
+validation choice. Test results remain exploratory: the test set has only three
+positive outcomes.
 
 ```powershell
-python scripts\append_multi_repo_dataset.py
+.\.venv\Scripts\python.exe ml_workspace/scripts/validate_training_run.py
 ```
 
-The append script backs up the current dataset, adds new rows, and removes duplicate repository, commit, and file rows.
+The **How It Works > Model Evaluation** page shows this new comparison above the
+inherited historical results. Phase 5 now uses the versioned model for new scans,
+with numerical SHAP, a fixed reference and consistent scan-wide top-five ranking.
+The default threshold is 0.99; scores remain uncalibrated pilot estimates. See [Phase 4 training](docs/PHASE4_TRAINING.md) for actual results,
+artifact descriptions and the command to reproduce training in a new directory.
 
-### Analyze The Dataset
+Verify Phase 5 without an API key or network:
 
 ```powershell
-python scripts\analyze_github_dataset.py
+.\.venv\Scripts\python.exe ml_workspace/scripts/validate_shap.py
 ```
 
-Use this before training to check language distribution, label balance, duplicate rows, and metric patterns.
+See [Phase 5 local instructions](docs/PHASE5_EXPLANATIONS.md) to run the app,
+inspect numerical explanations and compare reopened history with CSV exports.
 
-### Add Process Metrics To An Existing Dataset
+## Software Quality Review Agent
 
-If the dataset was created before process metrics were added, run:
+On a new or reopened versioned scan, use **Software Quality Review Agent > Mock
+agent > Generate quality review**. The LLM responses are simulated; the agent calls
+the actual model, ranks its top five files and retrieves fresh numerical SHAP.
+It saves review/testing recommendations with the scan and supports text/JSON downloads.
 
-```powershell
-python scripts\enrich_dataset_process_metrics.py
-```
-
-This adds commit-history features such as previous file changes, recent change count, previous bug-fix count, days since last change, previous churn, and author-file history.
-
-### Train The Model
-
-```powershell
-python scripts\train_github_dataset_model.py
-```
-
-The training script compares Logistic Regression, Random Forest, and XGBoost. It uses hyperparameter search and threshold tuning, then saves the selected model and evaluation outputs.
-
-### Analyze Feature Importance
-
-```powershell
-python scripts\analyze_github_feature_importance.py
-```
-
-Generated outputs are saved under:
-
-```text
-ml_workspace/models/
-ml_workspace/results/
-```
-
-After retraining, restart the backend so it loads the latest model files.
+Groq is optional. Missing credentials, disabled live mode, quota errors or invalid
+LLM responses produce a clearly labeled local report. The application never switches
+to a paid provider or upgrades a plan. Use your own free Groq account only; live
+availability has not been verified. See [Phase 6 setup and usage limits](docs/PHASE6_QUALITY_REVIEW.md).
 
 ## ML Teaching Notebooks
 

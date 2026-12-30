@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "description": "Small public Git repositories for local snapshot/outcome collection. Original repositories.txt is retained. No repository source is executed.",
+  "as_of": "2026-12-29T00:00:00+00:00",
+  "snapshot_dates": ["2024-01-01T00:00:00+00:00", "2024-04-01T00:00:00+00:00", "2024-07-01T00:00:00+00:00", "2024-10-01T00:00:00+00:00"],
+  "horizon_days": 90,
+  "max_files_per_snapshot": 100,
+  "sample_seed": 42,
+  "repositories": [
+    {"repo_url": "https://github.com/psf/requests", "cache_name": "psf_requests", "language": "Python"},
+    {"repo_url": "https://github.com/pallets/itsdangerous", "cache_name": "pallets_itsdangerous", "language": "Python"},
+    {"repo_url": "https://github.com/stleary/JSON-java", "cache_name": "stleary_JSON-java", "language": "Java"},
+    {"repo_url": "https://github.com/google/gson", "cache_name": "google_gson", "language": "Java"},
+    {"repo_url": "https://github.com/fmtlib/fmt", "cache_name": "fmtlib_fmt", "language": "C++"},
+    {"repo_url": "https://github.com/gabime/spdlog", "cache_name": "gabime_spdlog", "language": "C++"}
+  ]
+}

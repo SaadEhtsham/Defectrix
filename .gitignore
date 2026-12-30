@@ -66,4 +66,5 @@ Thumbs.db
 
 # Build and deployment cache
 .cache/
+.local/
 .docker/

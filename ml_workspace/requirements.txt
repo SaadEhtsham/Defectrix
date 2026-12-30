@@ -1,4 +1,7 @@
+# Optional analysis/notebook environment. Not needed to run the existing app.
+# For the exact tested local runtime use ../requirements/local.lock.txt first.
 pandas
+lizard==1.26.2
 matplotlib
 seaborn
 scikit-learn

@@ -1,5 +1,6 @@
 import os
 import shutil
+import json
 
 import pandas as pd
 from git import Repo
@@ -11,23 +12,29 @@ from build_multi_repo_dataset import (
 )
 
 
-DATASET_PATH = "data/github_defect_dataset.csv"
-BACKUP_PATH = "data/github_defect_dataset_before_process_metrics.csv"
-PROCESS_COLUMNS = [
-    "file_change_count",
-    "file_bug_fix_count",
-    "recent_file_change_count",
-    "days_since_last_change",
-    "last_change_lines_added",
-    "last_change_lines_deleted",
-    "last_change_churn",
-    "last_change_file_count",
-    "author_file_change_count",
-]
+DATASET_PATH = "data/github_defect_dataset_v2.csv"
+BACKUP_PATH = "data/github_defect_dataset_v2_before_process_metrics.csv"
+from shared.process_metrics import PROCESS_FEATURES
+PROCESS_COLUMNS = [*PROCESS_FEATURES, "recent_change_frequency"]
+
+
+def row_needs_enrichment(row):
+    if any(column not in row for column in PROCESS_COLUMNS):
+        return True
+    count_columns = ['file_change_count', 'file_bug_fix_count', 'recent_file_change_count', 'author_file_change_count']
+    if any(pd.isna(row[column]) for column in count_columns):
+        return True
+    coverage = row.get('history_coverage')
+    if not isinstance(coverage, str):
+        return True
+    try:
+        return json.loads(coverage).get('status') not in {'complete', 'truncated'}
+    except (ValueError, AttributeError):
+        return True
 
 
 def needs_enrichment(df):
-    return any(column not in df.columns for column in PROCESS_COLUMNS) or df[PROCESS_COLUMNS].isna().any().any()
+    return any(column not in df for column in PROCESS_COLUMNS) or any(row_needs_enrichment(row) for _, row in df.iterrows())
 
 
 def enrich_dataset():
@@ -35,12 +42,18 @@ def enrich_dataset():
         raise FileNotFoundError(f"Dataset not found: {DATASET_PATH}")
 
     df = pd.read_csv(DATASET_PATH)
+    if 'feature_schema_version' not in df or not df['feature_schema_version'].eq('source-v2').all():
+        raise ValueError('Refusing to mix legacy and corrected feature schemas; Phase 3 must rebuild a versioned dataset.')
 
-    for column in PROCESS_COLUMNS:
+
+    missing_columns = any(column not in df for column in PROCESS_COLUMNS)
+    for column in [*PROCESS_COLUMNS, 'history_coverage']:
         if column not in df.columns:
-            df[column] = pd.NA
+            df[column] = pd.Series([None] * len(df), dtype=object)
+        else:
+            df[column] = df[column].astype(object)
 
-    if not needs_enrichment(df):
+    if not missing_columns and not needs_enrichment(df):
         print("Dataset already contains process metrics. No changes required.")
         return
 
@@ -68,15 +81,15 @@ def enrich_dataset():
             if row_number % 50 == 0:
                 print(f"  Enriched {row_number}/{len(repo_rows)} rows")
 
-            if not pd.isna(row.get("file_change_count")):
+            if not missing_columns and not row_needs_enrichment(row):
                 continue
 
             try:
-                commit = repo.commit(row["commit_sha"])
+                commit = repo.commit(row["source_commit_used"])
                 process_metrics = extract_process_metrics(repo, commit, row["file_path"])
 
                 for column, value in process_metrics.items():
-                    df.at[row_index, column] = value
+                    df.at[row_index, column] = json.dumps(value, sort_keys=True) if isinstance(value, dict) else value
 
             except Exception as error:
                 print(
@@ -84,7 +97,7 @@ def enrich_dataset():
                     f"{row.get('file_path', '')}: {error}"
                 )
 
-    df[PROCESS_COLUMNS] = df[PROCESS_COLUMNS].fillna(0)
+    # Keep failed/absent history unavailable; never manufacture zero change counts.
     df.to_csv(DATASET_PATH, index=False)
 
     print("\nProcess metric enrichment completed.")
@@ -93,4 +106,7 @@ def enrich_dataset():
 
 
 if __name__ == "__main__":
-    enrich_dataset()
+    # Phase 3 pins feature snapshots. In-place enrichment would invalidate provenance.
+    # The legacy helper above remains available for archived v2 CSV workflows.
+    from validate_dataset import main
+    raise SystemExit(main())

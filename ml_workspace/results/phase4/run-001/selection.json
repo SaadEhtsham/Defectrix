@@ -1,0 +1,104 @@
+{
+  "selected_model": "logistic_regression",
+  "selected_model_name": "Logistic Regression",
+  "thresholds": {
+    "logistic_regression": 0.99,
+    "random_forest": 0.14,
+    "xgboost": 0.72
+  },
+  "parameters": {
+    "logistic_regression": {
+      "C": 0.1
+    },
+    "random_forest": {
+      "max_depth": 8
+    },
+    "xgboost": {
+      "max_depth": 3
+    }
+  },
+  "validation": {
+    "logistic_regression": {
+      "rows": 229,
+      "positive_support": 2,
+      "negative_support": 227,
+      "positive_prevalence": 0.008733624454148471,
+      "threshold": 0.99,
+      "accuracy": 0.9694323144104804,
+      "precision": 0.14285714285714285,
+      "recall": 0.5,
+      "f1": 0.2222222222222222,
+      "roc_auc": 0.9669603524229076,
+      "average_precision": 0.5588235294117647,
+      "balanced_accuracy": 0.736784140969163,
+      "brier_score": 0.22074401274503552,
+      "log_loss": 0.7450059212311793,
+      "confusion_matrix": [
+        [
+          221,
+          6
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "predicted_positive": 7
+    },
+    "random_forest": {
+      "rows": 229,
+      "positive_support": 2,
+      "negative_support": 227,
+      "positive_prevalence": 0.008733624454148471,
+      "threshold": 0.14,
+      "accuracy": 0.8951965065502183,
+      "precision": 0.07692307692307693,
+      "recall": 1.0,
+      "f1": 0.14285714285714285,
+      "roc_auc": 0.9229074889867841,
+      "average_precision": 0.08012820512820512,
+      "balanced_accuracy": 0.947136563876652,
+      "brier_score": 0.013908693750884115,
+      "log_loss": 0.05895115979615663,
+      "confusion_matrix": [
+        [
+          203,
+          24
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "predicted_positive": 26
+    },
+    "xgboost": {
+      "rows": 229,
+      "positive_support": 2,
+      "negative_support": 227,
+      "positive_prevalence": 0.008733624454148471,
+      "threshold": 0.72,
+      "accuracy": 0.9563318777292577,
+      "precision": 0.16666666666666666,
+      "recall": 1.0,
+      "f1": 0.2857142857142857,
+      "roc_auc": 0.9669603524229075,
+      "average_precision": 0.1625,
+      "balanced_accuracy": 0.9779735682819384,
+      "brier_score": 0.057110847842263314,
+      "log_loss": 0.1854476985801229,
+      "confusion_matrix": [
+        [
+          217,
+          10
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "predicted_positive": 12
+    }
+  },
+  "selection_uses_test": false
+}

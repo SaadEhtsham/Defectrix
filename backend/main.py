@@ -16,11 +16,15 @@ from models.request_models import (
     GitRefListRequest,
     ExportReportRequest,
     FeedbackRequest,
+    QualityReviewRequest,
 )
 from services.defect_prediction_pipeline import DefectPredictionPipeline
 from services.feedback_service import FeedbackService
 from services.prediction_job_service import PredictionJobService
 from services.prediction_history_service import PredictionHistoryService
+from shared.risk_ranking import prediction_response, risk_key
+from services.quality_review_service import QualityReviewService, ReviewBusyError
+from services.review_tools import ReviewEvidenceError
 
 
 app = FastAPI(
@@ -40,6 +44,8 @@ app.add_middleware(
 prediction_history = PredictionHistoryService()
 feedback_service = FeedbackService(prediction_history.db_path)
 pipeline = DefectPredictionPipeline()
+quality_reviews = QualityReviewService(prediction_history, pipeline.prediction_service,
+                                       pipeline.explanation_service, settings)
 prediction_jobs = PredictionJobService(
     pipeline,
     prediction_history,
@@ -92,6 +98,8 @@ def health_check():
         "git_shallow_history_depth": settings.git_shallow_history_depth,
         "git_command_timeout_seconds": settings.git_command_timeout_seconds,
         "prediction_jobs": prediction_jobs.get_status_summary(),
+        "active_model": getattr(pipeline.prediction_service, "metadata", {
+            "model_id": "inherited", "feature_schema": "legacy-v1"}),
     }
 
 
@@ -117,10 +125,13 @@ def predict_defect(request: PredictionRequest):
             if request.use_personal_access_token
             else "local_cache",
             "total_files_scanned": len(result),
+            "scan_coverage": getattr(result, "scan_coverage", {}),
             "results": result
         }
+        response = prediction_response(result, request.repo_url, request.commit_sha,
+            _effective_prediction_threshold(request.prediction_threshold), response["clone_mode"])
 
-        prediction_history.save_prediction(response)
+        response["history_id"] = prediction_history.save_prediction(response)
         return response
 
     except HTTPException:
@@ -166,6 +177,38 @@ def cancel_prediction_job(job_id: str):
         raise HTTPException(status_code=404, detail="Prediction job not found")
 
     return job
+
+@app.get("/quality-review/status")
+def quality_review_status():
+    return quality_reviews.status()
+
+
+@app.post("/quality-reviews")
+def create_quality_review(request: QualityReviewRequest):
+    try:
+        return quality_reviews.create(request.history_id, request.mode)
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ReviewBusyError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except ReviewEvidenceError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+@app.get("/quality-reviews/latest/{history_id}")
+def latest_quality_review(history_id: str):
+    if prediction_history.get_prediction(history_id) is None:
+        raise HTTPException(status_code=404, detail="Prediction history item not found")
+    return {"review": quality_reviews.latest(history_id)}
+
+
+@app.get("/quality-reviews/{review_id}")
+def get_quality_review(review_id: str):
+    report = quality_reviews.get(review_id)
+    if report is None:
+        raise HTTPException(status_code=404, detail="Quality review not found")
+    return report
+
 
 @app.get("/prediction-history")
 def list_prediction_history():
@@ -246,6 +289,11 @@ def export_report(request: ExportReportRequest):
         "Total Files Scanned",
         request.total_files_scanned
     ])
+    writer.writerow(["Scan Coverage", json.dumps(request.scan_coverage or {}, sort_keys=True)])
+    writer.writerow(["Model Metadata", json.dumps(request.model_metadata or {}, sort_keys=True)])
+    writer.writerow(["Prediction Coverage", json.dumps(request.prediction_coverage or {}, sort_keys=True)])
+    writer.writerow(["Scan Ranking", json.dumps(request.ranking or {}, sort_keys=True)])
+    writer.writerow(["Exported File Rows", len(request.results)])
     writer.writerow([])
 
     writer.writerow([
@@ -265,10 +313,20 @@ def export_report(request: ExportReportRequest):
         "Readable Explanation",
         "Confidence Warning",
         "Potential Test File",
-        "Test File Reason"
+        "Test File Reason",
+        "Measured LOC (v2)",
+        "Measured Cyclomatic Complexity (v2)",
+        "History Coverage Status",
+        "History Coverage Reasons",
+        "Feature Extraction Evidence (JSON)",
+        "Scan Risk Rank", "In Scan Top Five", "Model ID", "SHAP Evidence (JSON)",
+        "SHAP Units", "SHAP Base Value", "SHAP Reconstructed Output", "SHAP Verified"
     ])
 
-    for result in request.results:
+    for result in sorted(request.results, key=lambda row: risk_key(row.model_dump())):
+        extraction = result.feature_extraction or {}
+        static = extraction.get("static_metrics", {})
+        history = extraction.get("history_coverage", {})
         writer.writerow([
             result.file_path,
             result.language,
@@ -286,7 +344,18 @@ def export_report(request: ExportReportRequest):
             result.readable_explanation,
             result.confidence_warning,
             result.is_potential_test_file,
-            result.test_file_reason
+            result.test_file_reason,
+            static.get("loc"),
+            static.get("cyclomatic_complexity"),
+            history.get("status", "unavailable"),
+            "; ".join(history.get("reasons", [])),
+            json.dumps(extraction, sort_keys=True),
+            result.risk_rank, result.is_top_five, result.model_id,
+            json.dumps(result.shap_explanation or {}, sort_keys=True),
+            (result.shap_explanation or {}).get("units"),
+            (result.shap_explanation or {}).get("base_value"),
+            (result.shap_explanation or {}).get("reconstructed_output"),
+            (result.shap_explanation or {}).get("additivity_verified")
         ])
 
     filename = f"defect_prediction_report_{request.commit_sha[:8]}.csv"
@@ -298,6 +367,12 @@ def export_report(request: ExportReportRequest):
             "Content-Disposition": f'attachment; filename="{filename}"'
         }
     )
+
+
+@app.get("/model-evaluation/phase4")
+def get_phase4_evaluation():
+    from shared.model_artifacts import evaluation_for_app
+    return evaluation_for_app(ML_WORKSPACE_DIR)
 
 
 @app.get("/model-transparency")
@@ -350,7 +425,8 @@ def get_model_transparency():
 
     return {
         "model_name": best_model.get("model") if best_model else "Unknown",
-        "selected_features": pipeline.prediction_service.feature_names,
+        "selected_features": training_metadata.get("selected_features", []),
+        "evidence_status": "inherited historical evaluation; active model is recorded on each prediction",
         "model_comparison": model_comparison,
         "feature_importance": feature_importance,
         "dataset_summary": dataset_summary,

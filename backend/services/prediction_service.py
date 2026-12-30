@@ -1,9 +1,11 @@
 import os
+import math
 import joblib
 import pandas as pd
 
 from config import settings
 from services.feature_transform_service import transform_model_features
+from shared.model_inputs import LEGACY_SCHEMA, model_input_frame
 
 
 class PredictionService:
@@ -18,6 +20,9 @@ class PredictionService:
         self.feature_names = joblib.load(self.features_path)
         self.prediction_threshold = self._load_prediction_threshold()
         self.feature_transform_stats = self._load_feature_transform_stats()
+        # The inherited artifacts were trained on v1 definitions. V2 measurements
+        # are reported separately until a versioned replacement is trained.
+        self.feature_schema = LEGACY_SCHEMA
 
     def predict(self, metrics_df: pd.DataFrame, prediction_threshold: float = None) -> pd.DataFrame:
         if metrics_df.empty:
@@ -31,8 +36,9 @@ class PredictionService:
         if missing_features:
             raise ValueError(f"Missing required features: {missing_features}")
 
+        raw_features = model_input_frame(metrics_df, self.feature_names, self.feature_schema)
         X = transform_model_features(
-            metrics_df[self.feature_names],
+            raw_features,
             self.feature_transform_stats
         )
         threshold = self._resolve_prediction_threshold(prediction_threshold)
@@ -42,6 +48,7 @@ class PredictionService:
             metrics_df["defect_risk_probability"] >= threshold
         ).astype(int)
         metrics_df["prediction_threshold"] = threshold
+        metrics_df["model_feature_schema"] = self.feature_schema
 
         metrics_df["prediction_label"] = metrics_df["defect_prediction"].map({
             0: "Non-defective",
@@ -66,4 +73,7 @@ class PredictionService:
         if prediction_threshold is None:
             return self.prediction_threshold
 
-        return max(0.05, min(0.95, float(prediction_threshold)))
+        value = float(prediction_threshold)
+        if not math.isfinite(value) or not 0.01 <= value <= 0.99:
+            raise ValueError("Threshold must be finite and between 0.01 and 0.99")
+        return value

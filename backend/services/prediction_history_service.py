@@ -1,8 +1,10 @@
 import uuid
+import json
 from datetime import datetime, timezone
 
 from config import settings
 from services.database import Database, DatabaseConnection
+from shared.risk_ranking import rank_results
 
 
 class PredictionHistoryService:
@@ -31,9 +33,11 @@ class PredictionHistoryService:
                     medium_risk_count,
                     low_risk_count,
                     defective_count,
-                    average_risk_probability
+                    average_risk_probability,
+                    scan_coverage,
+                    prediction_context
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     history_id,
@@ -47,6 +51,9 @@ class PredictionHistoryService:
                     summary["low_risk_count"],
                     summary["defective_count"],
                     summary["average_risk_probability"],
+                    json.dumps(prediction_response.get("scan_coverage", {})),
+                    json.dumps({key: prediction_response[key] for key in
+                        ["model_metadata", "prediction_coverage", "ranking"] if key in prediction_response}),
                 ),
             )
 
@@ -71,9 +78,11 @@ class PredictionHistoryService:
                     readable_explanation,
                     confidence_warning,
                     is_potential_test_file,
-                    test_file_reason
+                    test_file_reason,
+                    feature_extraction,
+                    result_evidence
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 [
                     (
@@ -96,6 +105,8 @@ class PredictionHistoryService:
                         result.get("confidence_warning", ""),
                         1 if result.get("is_potential_test_file", False) else 0,
                         result.get("test_file_reason", ""),
+                        json.dumps(result.get("feature_extraction", {})),
+                        json.dumps({key: result[key] for key in ["risk_rank", "is_top_five", "shap_explanation", "prediction_threshold", "model_id"] if key in result}),
                     )
                     for result in results
                 ],
@@ -136,7 +147,9 @@ class PredictionHistoryService:
                     commit_sha,
                     prediction_threshold,
                     scanned_at,
-                    total_files_scanned
+                    total_files_scanned,
+                    scan_coverage,
+                    prediction_context
                 FROM prediction_runs
                 WHERE id = ?
                 """,
@@ -165,15 +178,25 @@ class PredictionHistoryService:
                     readable_explanation,
                     confidence_warning,
                     is_potential_test_file,
-                    test_file_reason
+                    test_file_reason,
+                    feature_extraction,
+                    result_evidence
                 FROM prediction_results
                 WHERE run_id = ?
-                ORDER BY defect_risk_probability DESC
+                ORDER BY defect_risk_probability DESC, file_path ASC
                 """,
                 (history_id,),
             ).fetchall()
 
         run_dict = dict(run)
+        context = json.loads(run_dict.get("prediction_context") or '{}')
+        results = []
+        for row in result_rows:
+            record = dict(row)
+            record["feature_extraction"] = json.loads(record["feature_extraction"] or '{}')
+            record.update(json.loads(record.pop("result_evidence") or '{}'))
+            results.append(record)
+        results = rank_results(results)
 
         return {
             "history_id": run_dict["id"],
@@ -182,7 +205,10 @@ class PredictionHistoryService:
             "prediction_threshold": run_dict["prediction_threshold"],
             "scanned_at": run_dict["scanned_at"],
             "total_files_scanned": run_dict["total_files_scanned"],
-            "results": [dict(row) for row in result_rows],
+            "scan_coverage": json.loads(run_dict.get("scan_coverage") or '{}'),
+            **context,
+            "results": results,
+            "top_five": results[:5],
         }
 
     def delete_prediction(self, history_id: str) -> bool:
@@ -245,6 +271,11 @@ class PredictionHistoryService:
                 )
                 """
             )
+
+            self._ensure_column(connection, "prediction_runs", "scan_coverage", "TEXT DEFAULT '{}'")
+            self._ensure_column(connection, "prediction_results", "feature_extraction", "TEXT DEFAULT '{}'")
+            self._ensure_column(connection, "prediction_runs", "prediction_context", "TEXT DEFAULT '{}'")
+            self._ensure_column(connection, "prediction_results", "result_evidence", "TEXT DEFAULT '{}'")
 
             self._ensure_column(
                 connection,

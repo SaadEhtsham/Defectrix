@@ -40,6 +40,19 @@ describe("FeedbackPage", () => {
     expect(screen.getByText("5/5")).toBeInTheDocument();
   });
 
+  it("refreshes the list after the initial asynchronous load", async () => {
+    const user = userEvent.setup();
+    render(<FeedbackPage />);
+    await screen.findByRole("button", { name: "Refresh" });
+    mockedFetchFeedback.mockResolvedValue({ feedback: [{
+      id: "refresh", name: "Local reviewer", role: "Student", rating: 4,
+      message: "New feedback from refresh.", submitted_at: "2026-12-30T00:00:00Z",
+    }] });
+    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    expect(await screen.findByText("New feedback from refresh.")).toBeInTheDocument();
+    expect(mockedFetchFeedback).toHaveBeenCalledTimes(2);
+  });
+
   it("blocks blank feedback before sending a request", async () => {
     const user = userEvent.setup();
 

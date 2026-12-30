@@ -1,0 +1,95 @@
+{
+  "seed": 42,
+  "threads": 2,
+  "candidate_grid": {
+    "logistic_regression": [
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      }
+    ],
+    "random_forest": [
+      {
+        "max_depth": 4
+      },
+      {
+        "max_depth": 8
+      }
+    ],
+    "xgboost": [
+      {
+        "max_depth": 2
+      },
+      {
+        "max_depth": 3
+      }
+    ]
+  },
+  "split_policy": "SHA256(seed:repo_url) order, first half train, next one validation, remaining test; label-blind assignment",
+  "repositories": {
+    "train": [
+      "https://github.com/stleary/JSON-java",
+      "https://github.com/google/gson",
+      "https://github.com/gabime/spdlog"
+    ],
+    "validation": [
+      "https://github.com/fmtlib/fmt"
+    ],
+    "test": [
+      "https://github.com/psf/requests",
+      "https://github.com/pallets/itsdangerous"
+    ]
+  },
+  "inner_cv": "leave-one-training-repository-out; mean repository average precision",
+  "threshold_selection": "validation F1 on fixed 0.01..0.99 grid; tie nearest 0.5 then higher",
+  "model_selection": "validation average precision, then validation F1, then lexical model ID",
+  "refit": "training partition only; validation/test never merged into fitting",
+  "preprocessing": "allowlist -> log1p (NaN retained) -> train-fold median imputation (all-missing=0) -> LR-only standard scaling",
+  "imbalance": "LR/RF balanced class weights; XGBoost negative/positive ratio from each fitting fold; no oversampling",
+  "source_code_sha256": {
+    "shared/training_pipeline.py": "e112c7f90a8ab1eb25218546f410b82c4521fa74c6580b231e3cae7a897c6c56",
+    "ml_workspace/scripts/phase4_training.py": "613dcee3cec1588bada078c652cd966438a64add9bd00667fa63480d414b7844",
+    "ml_workspace/scripts/train_github_dataset_model.py": "7e4823473efc3161e047b375d690be9b40765432daa30b3fb9984eba59a22e11"
+  },
+  "dataset_manifest_sha256": "bab6a1a3be5ba9a98a975b841c55268fd7c34b5c06459b9962ca0fd297941d90",
+  "features": [
+    "nosi",
+    "dit",
+    "cbo",
+    "rfc",
+    "loc",
+    "comparisonsQty",
+    "returnQty",
+    "wmc",
+    "lcom",
+    "totalMethods",
+    "loopQty",
+    "assignmentsQty",
+    "maxNestedBlocks",
+    "cyclomatic_complexity",
+    "max_function_complexity",
+    "file_change_count",
+    "file_bug_fix_count",
+    "recent_file_change_count",
+    "days_since_last_change",
+    "last_change_lines_added",
+    "last_change_lines_deleted",
+    "last_change_churn",
+    "last_change_file_count",
+    "author_file_change_count",
+    "recent_change_frequency"
+  ],
+  "limitations": [
+    "Pilot corpus: only 12 assistant-reviewed positive file snapshots; no human-verified ground truth.",
+    "Outcome is a reviewed correction within 90 days, not proven latent defect presence at the source snapshot.",
+    "Unresolved candidates are censored; keyword screening and review coverage can bias the labeled subset.",
+    "Only six repositories and one validation repository; language/domain effects and repeated snapshots limit generalization.",
+    "Class weighting and very few positives mean scores are uncalibrated; do not interpret as confirmed defect probabilities.",
+    "All three models share one test set after choices freeze; results must not drive further tuning on this split.",
+    "Repository isolation does not guarantee independence of copied code or shared upstream dependencies."
+  ],
+  "cohort_policy": "exclude bundled/vendor/external path segments and all exact source digests appearing in multiple repositories, before label-blind split",
+  "cohort_excluded_rows": 52
+}

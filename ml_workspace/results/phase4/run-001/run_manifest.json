@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-29T18:39:39.618089+00:00",
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.2.0",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "feature_schema_version": "source-v2",
+  "label_schema_version": "snapshot-future-fix-v3",
+  "model_feature_columns": [
+    "nosi",
+    "dit",
+    "cbo",
+    "rfc",
+    "loc",
+    "comparisonsQty",
+    "returnQty",
+    "wmc",
+    "lcom",
+    "totalMethods",
+    "loopQty",
+    "assignmentsQty",
+    "maxNestedBlocks",
+    "cyclomatic_complexity",
+    "max_function_complexity",
+    "file_change_count",
+    "file_bug_fix_count",
+    "recent_file_change_count",
+    "days_since_last_change",
+    "last_change_lines_added",
+    "last_change_lines_deleted",
+    "last_change_churn",
+    "last_change_file_count",
+    "author_file_change_count",
+    "recent_change_frequency"
+  ],
+  "selected_model": "logistic_regression",
+  "dataset_manifest_sha256": "bab6a1a3be5ba9a98a975b841c55268fd7c34b5c06459b9962ca0fd297941d90",
+  "source_code_sha256": {
+    "shared/training_pipeline.py": "e112c7f90a8ab1eb25218546f410b82c4521fa74c6580b231e3cae7a897c6c56",
+    "ml_workspace/scripts/phase4_training.py": "613dcee3cec1588bada078c652cd966438a64add9bd00667fa63480d414b7844",
+    "ml_workspace/scripts/train_github_dataset_model.py": "7e4823473efc3161e047b375d690be9b40765432daa30b3fb9984eba59a22e11"
+  },
+  "files": {
+    "cohort_exclusions.csv": {
+      "sha256": "4bd84047d03bf1bfa6a19c639c4d76d2e618e5bd839a75784edbb6f32b79b4b2",
+      "bytes": 12023
+    },
+    "evaluation.json": {
+      "sha256": "e2f84f97fbb5cd81718f7020f572b32f45620ab962495f0136b627a176612573",
+      "bytes": 16285
+    },
+    "model_comparison.csv": {
+      "sha256": "0dc9df50cbd031138d8305c4e33b584e0240b3b4cd2d3db7cba593ad170dcd9e",
+      "bytes": 975
+    },
+    "models/logistic_regression.joblib": {
+      "sha256": "909ea384cf29a50eff720c3390fb5a470441e00eb085464924878284bce43171",
+      "bytes": 2215
+    },
+    "models/random_forest.joblib": {
+      "sha256": "a1f62119a9aa6d458b33c96037682dc65c6b397e7f33f2a8ed14f10abc305e69",
+      "bytes": 43664
+    },
+    "models/xgboost.joblib": {
+      "sha256": "aa49ccd35ba48d00070b6a7987b78c3421b22f3e9d4f4d9621c77f3745efb56b",
+      "bytes": 12528
+    },
+    "predictions.csv": {
+      "sha256": "7d0d60521a5429cda96d65af2cf808d9904b8efbc4a263730cb21a60a32d5cde",
+      "bytes": 205405
+    },
+    "protocol.json": {
+      "sha256": "ea21cae74e4d293100108b9d91f8f1bfb38aa75f28e56c1b78848dcfd75684ba",
+      "bytes": 3623
+    },
+    "search_results.json": {
+      "sha256": "8672abdf4be0512708e8ea6e88dc45c24d94234ca09922dfe1aebd65a174909f",
+      "bytes": 8678
+    },
+    "selection.json": {
+      "sha256": "133329056a09dcf48d81f319adb36dc64a36769d73dae7951cc5da551c67f1f3",
+      "bytes": 2580
+    },
+    "splits.csv": {
+      "sha256": "a5e8c8908da8dcc7ad03a6050ccf4eb6da0533c807c082f78f3d2cfdb60040e1",
+      "bytes": 281131
+    }
+  },
+  "network_used": false,
+  "application_model_replaced": false
+}

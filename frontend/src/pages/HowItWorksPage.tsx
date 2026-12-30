@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchModelTransparency } from "../services/api";
+import Phase4Evaluation from "../components/Phase4Evaluation";
 import type {
   FeatureImportanceItem,
   ModelComparisonItem,
@@ -147,8 +148,8 @@ function HowItWorksPage() {
       try {
         const response = await fetchModelTransparency();
         setModelInfo(response);
-      } catch (error) {
-        setErrorMessage("Model evidence could not be loaded from the backend. This may happen because the application runs on Render's free plan. Please wait approximately 1 minutes and try again.");
+      } catch {
+        setErrorMessage("Model evidence could not be loaded. Start the local backend and try again.");
       } finally {
         setLoading(false);
       }
@@ -198,12 +199,10 @@ function HowItWorksPage() {
     <div className="page">
       <section className="how-hero">
         <div>
-          <span className="how-kicker">Developer Guide</span>
+
           <h1>How It Works</h1>
           <p>
-            SDP for GitHub checks the files changed in a selected commit, measures
-            code and commit-history signals, then estimates which files deserve
-            closer review.
+            From a repository snapshot to file-level review priorities.
           </p>
         </div>
         <div className="how-section-switch" aria-label="How It Works sections">
@@ -222,126 +221,33 @@ function HowItWorksPage() {
         </div>
       </section>
 
-      {loading && <div className="info-box">Loading model evidence... This may take approximately 1 minute when the Render free-plan server is waking up.</div>}
+      {loading && <div className="info-box">Loading saved model evidence...</div>}
       {errorMessage && <div className="info-box">{errorMessage}</div>}
 
       {activeSection === "guide" ? (
         <>
           <section className="developer-flow">
-            <div className="flow-step">
-              <span>1</span>
-              <h2>Select A Commit</h2>
-              <p>Choose a public GitHub repository, branch or tag, then select a commit.</p>
-            </div>
-            <div className="flow-step">
-              <span>2</span>
-              <h2>Measure Files</h2>
-              <p>The backend reads changed Java, Python, and C++ files and collects metrics.</p>
-            </div>
-            <div className="flow-step">
-              <span>3</span>
-              <h2>Predict Risk</h2>
-              <p>The model compares those metrics with patterns learned from training data.</p>
-            </div>
-            <div className="flow-step">
-              <span>4</span>
-              <h2>Review Smarter</h2>
-              <p>Use high-risk files as a priority list for review and testing.</p>
-            </div>
+            <div className="flow-step"><span>1</span><h2>Select a commit</h2><p>Choose a public repository and a commit.</p></div>
+            <div className="flow-step"><span>2</span><h2>Measure files</h2><p>Extract source metrics and prior change history.</p></div>
+            <div className="flow-step"><span>3</span><h2>Predict risk</h2><p>Score supported Python, Java and C++ files.</p></div>
+            <div className="flow-step"><span>4</span><h2>Review findings</h2><p>Inspect top files, SHAP and suggested tests.</p></div>
           </section>
-
-          <section className="how-grid">
-            <div className="how-card">
-              <h2>What The Prediction Means</h2>
-              <p>
-                The result is not saying, "this file definitely has a bug." It is
-                saying, "this file looks similar to files that were risky in the
-                training data." Treat it like a warning light, not a final verdict.
-              </p>
-              <div className="risk-meaning-list">
-                <div>
-                  <strong>High</strong>
-                  <span>Review this file first, especially before merge or release.</span>
-                </div>
-                <div>
-                  <strong>Medium</strong>
-                  <span>Check important logic and recent changes when time allows.</span>
-                </div>
-                <div>
-                  <strong>Low</strong>
-                  <span>Lower priority, but still monitor it if the file keeps changing.</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="how-card">
-              <h2>How A Developer Should Use It</h2>
-              <ul className="how-list">
-                <li>Start with the highest-risk files in the dashboard.</li>
-                <li>Read the explanation to see which metrics pushed the result.</li>
-                <li>Use the result to decide where to review, test, or refactor first.</li>
-                <li>Do not reject code only because the model marks it as high risk.</li>
-              </ul>
-            </div>
-          </section>
-
-          <section className="how-card">
-            <h2>Metrics In Plain Language</h2>
-            <p className="section-intro">
-              The model does not understand code like a human. It uses numbers that
-              often describe how difficult a file is to understand, change, or test.
-            </p>
-            <div className="metric-explainer-grid">
-              {codeMetricDescriptions.map((metric) => (
-                <div className="metric-explainer" key={metric.name}>
-                  <span>{metric.name}</span>
-                  <strong>{metric.meaning}</strong>
-                  <p>{metric.detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="how-grid">
-            <div className="how-card">
-              <h2>Supported Files</h2>
-              <p>
-                The current version supports Java, Python, and C++ source files.
-                Different languages are mapped into a shared set of metrics so the
-                prediction process stays consistent.
-              </p>
-              <div className="feature-chip-list">
-                {(modelInfo?.dataset_summary.languages || ["Java", "Python", "C++"]).map(
-                  (language) => (
-                    <span className="feature-chip" key={language}>
-                      {language}
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
-
-            <div className="how-card">
-              <h2>Important Limits</h2>
-              <ul className="how-list">
-                <li>The model cannot see runtime crashes, user behavior, or production logs.</li>
-                <li>Training labels come from GitHub commit history, so some labels may be noisy.</li>
-                <li>A high score means "review this first," not "this is certainly broken."</li>
-                <li>Results are better when training data is close to the project being analyzed.</li>
-              </ul>
-            </div>
-          </section>
+          <section className="how-card"><h2>Reading the results</h2><p>Scores help prioritize reviews. They do not confirm bugs.</p><div className="risk-meaning-list"><div><strong>High</strong><span>Review first.</span></div><div><strong>Medium</strong><span>Check important logic and changes.</span></div><div><strong>Low</strong><span>Lower priority; bugs may still exist.</span></div></div></section>
+          <details className="how-card guide-details"><summary>Code and history metrics</summary><div className="metric-explainer-grid">{codeMetricDescriptions.map((metric) => <div className="metric-explainer" key={metric.name}><span>{metric.name}</span><strong>{metric.meaning}</strong><p>{metric.detail}</p></div>)}</div></details>
+          <details className="how-card guide-details"><summary>Model limitations</summary><ul className="how-list"><li>Predictions use source metrics and recorded history, not runtime behavior.</li><li>Commit-based labels may be noisy. The pilot dataset is small.</li><li>Scores are uncalibrated and should support human code review.</li></ul></details>
         </>
       ) : (
         <>
+          <Phase4Evaluation />
+          <details className="how-card historical-evaluation"><summary>Historical upstream evaluation</summary>
           <section className="how-card">
             <div className="evidence-header">
               <div>
-                <h2>Model Evaluation</h2>
+                <h2>Inherited Model Evaluation</h2>
                 <p>
-                  This section explains how the model was checked before being used
-                  for prediction. It is here to show that the selected model was
-                  compared with alternatives instead of chosen randomly.
+                  These are historical results for the inherited upstream model.
+                  They do not describe the versioned model used for new scans.
+                  Use the Phase 4 comparison above for the current pilot evaluation.
                 </p>
               </div>
               {modelInfo && <strong>{modelInfo.model_name}</strong>}
@@ -558,6 +464,7 @@ function HowItWorksPage() {
 
             </>
           )}
+          </details>
         </>
       )}
     </div>

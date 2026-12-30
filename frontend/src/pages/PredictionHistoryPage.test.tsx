@@ -1,7 +1,9 @@
 ﻿import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import PredictionHistoryPage, { isHistoryDeleteEnabled } from "./PredictionHistoryPage";
+import PredictionHistoryPage from "./PredictionHistoryPage";
+import { isHistoryDeleteEnabled } from "../utils/historySettings";
 import { fetchPredictionHistory } from "../services/api";
 
 vi.mock("../services/api", () => ({
@@ -56,7 +58,18 @@ describe("PredictionHistoryPage", () => {
     expect(screen.getByRole("button", { name: "Open Result" })).toBeInTheDocument();
   });
 
-  it("hides the delete button when deployment disables history deletion", async () => {
+  it("can refresh history after its initial asynchronous load", async () => {
+    const user = userEvent.setup();
+    renderHistoryPage();
+    await screen.findByText("sclorg/s2i-python-container");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Refresh" })).toBeEnabled());
+    mockedFetchPredictionHistory.mockResolvedValue({ history: [] });
+    await user.click(screen.getByRole("button", { name: "Refresh" }));
+    await waitFor(() => expect(screen.queryByText("sclorg/s2i-python-container")).not.toBeInTheDocument());
+    expect(mockedFetchPredictionHistory).toHaveBeenCalledTimes(2);
+  });
+
+  it("hides the delete button when the local setting disables history deletion", async () => {
     vi.stubEnv("VITE_ENABLE_HISTORY_DELETE", "false");
 
     expect(isHistoryDeleteEnabled()).toBe(false);

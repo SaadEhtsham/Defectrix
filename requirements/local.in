@@ -1,0 +1,16 @@
+# Direct inputs for the local Windows/Python 3.13 baseline.
+# Install local.lock.txt for the exact tested dependency closure.
+# No PostgreSQL server/driver, notebook server, GPU stack, or LLM SDK required.
+fastapi
+uvicorn
+httpx
+python-dotenv
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+shap==0.51.0
+GitPython
+joblib
+threadpoolctl
+lizard==1.26.2
